@@ -13,21 +13,9 @@ import { FormFooter } from "@/components/admin/form-footer"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { applyResult } from "@/lib/forms/apply-result"
+import { ICON_NAMES } from "@/lib/icons"
 import { useAutoSlug } from "@/lib/forms/use-auto-slug"
 import { sectionSchema, type SectionInput, type SectionValues } from "@/lib/validation/content"
-
-const ICON_SUGGESTIONS = [
-  "compass",
-  "pen-line",
-  "clipboard-check",
-  "award",
-  "lightbulb",
-  "book-open",
-  "graduation-cap",
-  "calendar-days",
-  "rocket",
-  "target",
-]
 
 export function SectionForm({ initial }: { initial?: SectionValues & { id: string } }) {
   const router = useRouter()
@@ -86,7 +74,7 @@ export function SectionForm({ initial }: { initial?: SectionValues & { id: strin
         >
           <Input id="icon" list="icon-suggestions" {...form.register("icon")} />
           <datalist id="icon-suggestions">
-            {ICON_SUGGESTIONS.map((name) => (
+            {ICON_NAMES.map((name) => (
               <option key={name} value={name} />
             ))}
           </datalist>

@@ -40,7 +40,7 @@ export function sanitizeRichHtml(html: string): string {
     ],
     allowedAttributes: {
       a: ["href", "target", "rel"],
-      img: ["src", "alt", "title", "width", "height"],
+      img: ["src", "alt", "title", "width", "height", "loading", "decoding"],
       div: ["data-callout"],
       ul: ["data-type"],
       li: ["data-type", "data-checked"],
@@ -54,6 +54,10 @@ export function sanitizeRichHtml(html: string): string {
     allowedSchemesByTag: { img: ["http", "https"] },
     allowProtocolRelative: false,
     transformTags: {
+      img: (tagName, attribs) => ({
+        tagName,
+        attribs: { ...attribs, loading: "lazy", decoding: "async" },
+      }),
       a: (tagName, attribs) => ({
         tagName,
         attribs: { ...attribs, rel: "noopener noreferrer nofollow", target: "_blank" },

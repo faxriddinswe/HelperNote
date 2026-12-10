@@ -1,13 +1,15 @@
 import Link from "next/link"
 import { Search, Send } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme/theme-toggle"
-import { siteConfig } from "@/lib/site"
+import { Button } from "@/components/ui/button"
+import { getSettings } from "@/lib/data/public"
 import { Logo } from "./logo"
 import { DesktopNav } from "./nav-links"
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const { telegramUrl } = await getSettings()
+
   return (
     <header className="bg-background/80 sticky top-0 z-30 border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
@@ -35,12 +37,14 @@ export function SiteHeader() {
             </Link>
           </Button>
           <ThemeToggle />
-          <Button size="sm" asChild className="hidden sm:inline-flex">
-            <a href={siteConfig.telegramUrl} target="_blank" rel="noopener noreferrer">
-              <Send className="size-4" aria-hidden />
-              Telegram
-            </a>
-          </Button>
+          {telegramUrl && (
+            <Button size="sm" asChild className="hidden sm:inline-flex">
+              <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
+                <Send className="size-4" aria-hidden />
+                Telegram
+              </a>
+            </Button>
+          )}
         </div>
       </div>
     </header>

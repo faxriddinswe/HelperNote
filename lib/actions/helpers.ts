@@ -1,7 +1,7 @@
 import "server-only"
 
 import type { PostgrestError } from "@supabase/supabase-js"
-import { revalidatePath } from "next/cache"
+import { revalidatePath, updateTag } from "next/cache"
 import type { z } from "zod"
 
 import type { ActionResult } from "./result"
@@ -31,5 +31,6 @@ export function dbError(error: PostgrestError): ActionResult<never> {
 
 /** Refreshes every public page after a content change. */
 export function revalidatePublic() {
+  updateTag("content") // read-your-own-writes for cached public data
   revalidatePath("/", "layout")
 }
