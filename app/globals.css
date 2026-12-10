@@ -147,3 +147,87 @@
     }
   }
 }
+
+/* Rich text (Tiptap editor + public article/subject pages) */
+@layer components {
+  .rich-content {
+    @apply text-foreground text-base leading-7;
+  }
+  .rich-content > * + * {
+    @apply mt-4;
+  }
+  .rich-content h2 {
+    @apply mt-10 text-2xl font-semibold;
+  }
+  .rich-content h3 {
+    @apply mt-8 text-xl font-semibold;
+  }
+  .rich-content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply text-muted-foreground pointer-events-none float-left h-0;
+  }
+  .rich-content a {
+    @apply text-primary-text underline underline-offset-4;
+  }
+  .rich-content ul {
+    @apply list-disc pl-6;
+  }
+  .rich-content ol {
+    @apply list-decimal pl-6;
+  }
+  .rich-content li > p {
+    @apply mt-1;
+  }
+  .rich-content ul[data-type="taskList"] {
+    @apply list-none pl-0;
+  }
+  .rich-content ul[data-type="taskList"] > li {
+    @apply flex items-start gap-2;
+  }
+  .rich-content ul[data-type="taskList"] > li > label {
+    @apply mt-1.5 select-none;
+  }
+  .rich-content ul[data-type="taskList"] > li > div {
+    @apply flex-1;
+  }
+  .rich-content blockquote {
+    @apply border-primary text-muted-foreground border-l-2 pl-4 italic;
+  }
+  .rich-content code {
+    @apply bg-muted rounded px-1.5 py-0.5 font-mono text-[0.9em];
+  }
+  .rich-content pre {
+    @apply bg-muted overflow-x-auto rounded-lg p-4 font-mono text-sm;
+  }
+  .rich-content pre code {
+    @apply bg-transparent p-0;
+  }
+  .rich-content hr {
+    @apply border-border my-8;
+  }
+  .rich-content img {
+    @apply h-auto max-w-full rounded-lg border;
+  }
+  .rich-content table {
+    @apply w-full border-collapse overflow-hidden rounded-lg text-sm;
+  }
+  .rich-content th,
+  .rich-content td {
+    @apply border px-3 py-2 text-left align-top;
+  }
+  .rich-content th {
+    @apply bg-muted font-medium;
+  }
+  .rich-content div[data-callout] {
+    @apply rounded-lg border-l-4 px-4 py-3;
+  }
+  .rich-content div[data-callout] > * + * {
+    @apply mt-2;
+  }
+  .rich-content div[data-callout="tip"] {
+    @apply border-success bg-success-soft;
+  }
+  .rich-content div[data-callout="warning"] {
+    @apply border-amber-500 bg-amber-50 text-amber-950 dark:bg-amber-950/30 dark:text-amber-100;
+  }
+}

@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton"
 
-export default function PanelLoading() {
+export default function DashboardLoading() {
   return (
     <div className="space-y-8" aria-busy="true" aria-label="Yuklanmoqda">
       <div className="space-y-2">
