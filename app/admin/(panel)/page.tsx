@@ -1,5 +1,7 @@
 import { CalendarClock, FileText, GraduationCap, Network, type LucideIcon } from "lucide-react"
 
+import { connection } from "next/server"
+
 import { createClient } from "@/lib/supabase/server"
 
 export const metadata = { title: "Boshqaruv" }
@@ -11,6 +13,7 @@ interface Stat {
 }
 
 export default async function AdminDashboardPage() {
+  await connection() // "now" is request-time data
   const supabase = await createClient()
   const nowIso = new Date().toISOString()
 

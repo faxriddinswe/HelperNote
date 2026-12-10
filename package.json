@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:types": "supabase gen types typescript --linked --schema public > types/database.ts"
+    "db:types": "supabase gen types typescript --linked --schema public > types/database.ts",
+    "admin:password": "node --env-file=.env.local scripts/set-admin-password.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

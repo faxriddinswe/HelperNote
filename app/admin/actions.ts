@@ -1,72 +1,50 @@
 "use server"
 
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { z } from "zod"
 
-import { serverEnv } from "@/lib/env.server"
-import { siteConfig } from "@/lib/site"
-import { createAdminClient } from "@/lib/supabase/admin"
+import { syncEnvAdmin } from "@/lib/auth/admin"
 import { createClient } from "@/lib/supabase/server"
 
-export interface MagicLinkState {
-  status: "idle" | "sent" | "error"
+export interface SignInState {
   message?: string
 }
 
-const emailSchema = z.string().trim().toLowerCase().pipe(z.email())
+const signInSchema = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email()),
+  password: z.string().min(1),
+})
 
-async function isAllowedEmail(email: string) {
-  if (serverEnv.adminEmails.includes(email)) return true
-  const { data } = await createAdminClient()
-    .from("admins")
-    .select("email")
-    .eq("email", email)
-    .maybeSingle()
-  return data !== null
-}
+const GENERIC_ERROR = "Email yoki parol notoʻgʻri."
 
-async function getOrigin() {
-  const headerList = await headers()
-  const host = headerList.get("x-forwarded-host") ?? headerList.get("host")
-  if (!host) return siteConfig.url
-  const proto =
-    headerList.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")
-  return `${proto}://${host}`
-}
+/** Email + password sign-in. Only emails listed in `admins` get past this action. */
+export async function signIn(_prev: SignInState, formData: FormData): Promise<SignInState> {
+  const parsed = signInSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  })
+  if (!parsed.success) return { message: GENERIC_ERROR }
 
-/**
- * Emails a one-time sign-in link, but only to allowlisted admin emails.
- * The reply is identical for allowed and unknown emails so the allowlist can't be probed.
- */
-export async function sendMagicLink(
-  _prev: MagicLinkState,
-  formData: FormData,
-): Promise<MagicLinkState> {
-  const parsed = emailSchema.safeParse(formData.get("email"))
-  if (!parsed.success) {
-    return { status: "error", message: "Email manzilni toʻgʻri kiriting." }
-  }
-  const email = parsed.data
-
-  if (await isAllowedEmail(email)) {
-    const supabase = await createClient()
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${await getOrigin()}/auth/callback` },
-    })
-    if (error) {
-      return {
-        status: "error",
-        message:
-          error.status === 429
-            ? "Juda koʻp urinish. Birozdan soʻng qayta urinib koʻring."
-            : "Havolani yuborib boʻlmadi. Keyinroq urinib koʻring.",
-      }
+  const supabase = await createClient()
+  const { error } = await supabase.auth.signInWithPassword(parsed.data)
+  if (error) {
+    return {
+      message:
+        error.status === 429
+          ? "Juda koʻp urinish. Birozdan soʻng qayta urinib koʻring."
+          : GENERIC_ERROR,
     }
   }
 
-  return { status: "sent" }
+  await syncEnvAdmin(parsed.data.email)
+  const { data: isAdmin } = await supabase.rpc("is_admin")
+  if (isAdmin !== true) {
+    // Valid Supabase user but not an admin: never keep that session around.
+    await supabase.auth.signOut()
+    return { message: GENERIC_ERROR }
+  }
+
+  redirect("/admin")
 }
 
 export async function signOut() {
