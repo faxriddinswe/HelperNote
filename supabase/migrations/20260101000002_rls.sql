@@ -102,3 +102,8 @@ grant usage on schema public to anon, authenticated;
 grant select on all tables in schema public to anon, authenticated;
 revoke select on public.admins from anon;
 grant insert, update, delete on all tables in schema public to authenticated;
+
+-- Server-only service role (bypasses RLS) still needs table privileges.
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
