@@ -17,13 +17,12 @@ export default function AdminDeniedPage() {
         <div className="space-y-2">
           <h1 className="text-2xl font-semibold">Ruxsat yoʻq</h1>
           <p className="text-muted-foreground">
-            Bu Google akkaunt admin sifatida roʻyxatga olinmagan. Boshqa akkaunt bilan kirib
-            koʻring.
+            Bu email admin sifatida roʻyxatga olinmagan. Boshqa email bilan kirib koʻring.
           </p>
         </div>
         <div className="flex flex-col justify-center gap-2 sm:flex-row">
           <form action={signOut}>
-            <SubmitButton>Boshqa akkaunt bilan kirish</SubmitButton>
+            <SubmitButton>Boshqa email bilan kirish</SubmitButton>
           </form>
           <Button variant="ghost" asChild>
             <Link href="/">Saytga qaytish</Link>
