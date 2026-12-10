@@ -15,8 +15,8 @@ import { slugify } from "@/lib/slug"
  * Keeps `slugField` in sync with `sourceField` until the user edits the slug by hand.
  * Never touches the slug of an existing record (`isEdit`), so public URLs stay stable.
  */
-export function useAutoSlug<T extends FieldValues>(
-  form: UseFormReturn<T>,
+export function useAutoSlug<T extends FieldValues, TOut extends FieldValues | undefined = T>(
+  form: UseFormReturn<T, unknown, TOut>,
   sourceField: Path<T>,
   slugField: Path<T>,
   isEdit: boolean,

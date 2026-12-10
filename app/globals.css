@@ -231,3 +231,20 @@
     @apply border-amber-500 bg-amber-50 text-amber-950 dark:bg-amber-950/30 dark:text-amber-100;
   }
 }
+
+/* Roadmap diagram edges */
+.react-flow .roadmap-edge-spine .react-flow__edge-path,
+.react-flow .roadmap-edge-branch .react-flow__edge-path {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.react-flow .roadmap-edge-spine .react-flow__edge-path {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+.react-flow .roadmap-edge-optional .react-flow__edge-path {
+  stroke-dasharray: 5 5;
+}
+.react-flow {
+  --xy-background-color: transparent;
+}

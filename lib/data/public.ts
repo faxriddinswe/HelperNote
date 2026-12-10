@@ -235,4 +235,81 @@ export async function getTopTracks(): Promise<TrackSummary[]> {
   return data ?? []
 }
 
-export type { RoadmapNode, NodeResource }
+export interface RoadmapTreeNode extends RoadmapNode {
+  resources: NodeResource[]
+}
+
+export interface TrackData {
+  track: Track
+  parent: Pick<Track, "slug" | "title"> | null
+  children: TrackSummary[]
+  nodes: RoadmapTreeNode[]
+}
+
+/** A track by slug (optionally required to be a child of `parentSlug`) with its nodes + resources. */
+export async function getTrackData(slug: string, parentSlug?: string): Promise<TrackData | null> {
+  "use cache"
+  cacheTag(CONTENT_TAG)
+  cacheLife("hours")
+
+  const supabase = createPublicClient()
+  const { data: track, error } = await supabase
+    .from("tracks")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle()
+  if (error) fail("track", error.message)
+  if (!track) return null
+
+  let parent: TrackData["parent"] = null
+  if (track.parent_id) {
+    const { data } = await supabase
+      .from("tracks")
+      .select("slug, title")
+      .eq("id", track.parent_id)
+      .maybeSingle()
+    parent = data
+  }
+  if (parentSlug !== undefined ? parent?.slug !== parentSlug : parent !== null) return null
+
+  const [{ data: children, error: childrenError }, { data: nodes, error: nodesError }] =
+    await Promise.all([
+      supabase
+        .from("tracks")
+        .select("id, slug, title, description, icon, color, parent_id")
+        .eq("parent_id", track.id)
+        .order("sort_order"),
+      supabase
+        .from("roadmap_nodes")
+        .select("*, node_resources(*)")
+        .eq("track_id", track.id)
+        .order("sort_order"),
+    ])
+  if (childrenError) fail("child tracks", childrenError.message)
+  if (nodesError) fail("roadmap nodes", nodesError.message)
+
+  return {
+    track,
+    parent,
+    children: children ?? [],
+    nodes: (nodes ?? []).map(({ node_resources, ...node }) => ({
+      ...node,
+      resources: [...node_resources].sort((a, b) => a.sort_order - b.sort_order),
+    })),
+  }
+}
+
+/** Every published track path, used for static params and the sitemap. */
+export async function getTrackPaths(): Promise<{ slug: string; parentSlug: string | null }[]> {
+  "use cache"
+  cacheTag(CONTENT_TAG)
+  cacheLife("hours")
+
+  const { data, error } = await createPublicClient().from("tracks").select("slug, parent_id, id")
+  if (error) fail("track paths", error.message)
+  const rows = data ?? []
+  return rows.map((row) => ({
+    slug: row.slug,
+    parentSlug: rows.find((p) => p.id === row.parent_id)?.slug ?? null,
+  }))
+}

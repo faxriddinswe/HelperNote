@@ -1,6 +1,6 @@
-import Link from "next/link"
-import { Search, Send } from "lucide-react"
+import { Send } from "lucide-react"
 
+import { SearchTrigger } from "@/components/search/search-trigger"
 import { ThemeToggle } from "@/components/theme/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { getSettings } from "@/lib/data/public"
@@ -16,26 +16,7 @@ export async function SiteHeader() {
         <Logo />
         <DesktopNav />
         <div className="ml-auto flex items-center gap-1">
-          {/* Becomes the Ctrl/Cmd+K palette trigger in the search phase. */}
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="text-muted-foreground hidden sm:inline-flex"
-          >
-            <Link href="/qidiruv">
-              <Search className="size-4" aria-hidden />
-              Qidirish
-              <kbd className="bg-muted ml-4 rounded border px-1.5 font-mono text-[10px]">
-                Ctrl K
-              </kbd>
-            </Link>
-          </Button>
-          <Button variant="ghost" size="icon" asChild className="sm:hidden">
-            <Link href="/qidiruv" aria-label="Qidirish">
-              <Search className="size-4" />
-            </Link>
-          </Button>
+          <SearchTrigger />
           <ThemeToggle />
           {telegramUrl && (
             <Button size="sm" asChild className="hidden sm:inline-flex">

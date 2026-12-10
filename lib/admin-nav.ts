@@ -22,7 +22,7 @@ export const adminNav: AdminNavItem[] = [
   { href: "/admin/bolimlar", label: "Boʻlimlar", icon: FolderTree, ready: true },
   { href: "/admin/maqolalar", label: "Maqolalar", icon: FileText, ready: true },
   { href: "/admin/fanlar", label: "Fanlar", icon: GraduationCap, ready: true },
-  { href: "/admin/roadmap", label: "Roadmap", icon: Map, ready: false },
+  { href: "/admin/roadmap", label: "Roadmap", icon: Map, ready: true },
   { href: "/admin/deadline", label: "Deadlinelar", icon: CalendarDays, ready: true },
   { href: "/admin/sozlamalar", label: "Sozlamalar", icon: Settings, ready: true },
 ]
