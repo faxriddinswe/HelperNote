@@ -1,0 +1,44 @@
+import Link from "next/link"
+
+import { navItems, siteConfig } from "@/lib/site"
+import { Logo } from "./logo"
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t pb-20 md:pb-0">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr]">
+        <div className="space-y-3">
+          <Logo />
+          <p className="text-muted-foreground max-w-sm text-sm">{siteConfig.description}</p>
+        </div>
+        <nav aria-label="Pastki navigatsiya">
+          <ul className="grid grid-cols-2 gap-2 text-sm">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href={siteConfig.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Telegram guruh
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div className="text-muted-foreground border-t py-4 text-center text-xs">
+        © 2026 HelperNote. Talabalar uchun, talabalar tomonidan.
+      </div>
+    </footer>
+  )
+}
