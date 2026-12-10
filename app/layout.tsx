@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
-import { SiteFooter } from "@/components/layout/site-footer"
-import { SiteHeader } from "@/components/layout/site-header"
-import { MobileBottomNav } from "@/components/layout/nav-links"
 import { ThemeProvider } from "@/components/theme/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { siteConfig } from "@/lib/site"
@@ -49,12 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Asosiy kontentga oʻtish
           </a>
-          <SiteHeader />
-          <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
-            {children}
-          </main>
-          <SiteFooter />
-          <MobileBottomNav />
+          {children}
           <Toaster />
         </ThemeProvider>
       </body>
