@@ -6,15 +6,7 @@ import { cn } from "@/lib/utils"
 import { NodeDetails } from "./node-details"
 import { NodeTypeBadge } from "./node-type-badge"
 
-function Item({
-  node,
-  nested,
-  topic,
-}: {
-  node: RoadmapTreeNode
-  nested?: boolean
-  topic?: boolean
-}) {
+function Item({ node, topic }: { node: RoadmapTreeNode; topic?: boolean }) {
   return (
     <details
       className={cn(
@@ -62,7 +54,7 @@ export function RoadmapList({ nodes }: { nodes: RoadmapTreeNode[] }) {
               {subs.length > 0 && (
                 <div className="ml-2 space-y-2 border-l pl-4">
                   {subs.map((sub) => (
-                    <Item key={sub.id} node={sub} nested />
+                    <Item key={sub.id} node={sub} />
                   ))}
                 </div>
               )}

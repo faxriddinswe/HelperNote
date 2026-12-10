@@ -1,6 +1,7 @@
 import { ArrowRight, Map } from "lucide-react"
 import Link from "next/link"
 
+import { Reveal } from "@/components/content/reveal"
 import { SectionCard } from "@/components/content/section-card"
 import { TelegramCta } from "@/components/content/telegram-cta"
 import { UpcomingDeadlines } from "@/components/content/upcoming-deadlines"
@@ -63,14 +64,16 @@ export default async function HomePage() {
           <p className="text-muted-foreground">Boʻlimlar tez orada qoʻshiladi.</p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sections.map(({ articleCount, ...section }) => (
-              <SectionCard key={section.id} section={section} articleCount={articleCount} />
+            {sections.map(({ articleCount, ...section }, index) => (
+              <Reveal key={section.id} delay={index * 0.05}>
+                <SectionCard section={section} articleCount={articleCount} />
+              </Reveal>
             ))}
           </div>
         )}
       </section>
 
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
         <section aria-labelledby="deadlines-heading" className="space-y-6">
           <div className="flex items-end justify-between">
             <h2 id="deadlines-heading" className="text-2xl font-semibold">
