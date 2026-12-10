@@ -13,7 +13,6 @@ returns table (
 language plpgsql
 stable
 set search_path = public, extensions
-set pg_trgm.word_similarity_threshold = '0.4'
 as $$
 declare
   nq text := public.norm_uz(trim(q));
@@ -41,7 +40,7 @@ begin
              + word_similarity(nq, public.norm_uz(a.title)))::real as rank
       from public.articles a
      where a.search_vector @@ tsq
-        or nq operator(extensions.<%) public.norm_uz(a.title)
+        or word_similarity(nq, public.norm_uz(a.title)) >= 0.4
     union all
     select 'subject', s.id, s.name,
            left(public.strip_html(s.description), 160),
@@ -50,7 +49,7 @@ begin
              + word_similarity(nq, public.norm_uz(s.name)))::real
       from public.subjects s
      where s.search_vector @@ tsq
-        or nq operator(extensions.<%) public.norm_uz(s.name)
+        or word_similarity(nq, public.norm_uz(s.name)) >= 0.4
     union all
     select 'node', n.id, n.title,
            left(public.strip_html(n.description), 160),
@@ -64,7 +63,7 @@ begin
       join public.tracks t on t.id = n.track_id
       left join public.tracks p on p.id = t.parent_id
      where n.search_vector @@ tsq
-        or nq operator(extensions.<%) public.norm_uz(n.title)
+        or word_similarity(nq, public.norm_uz(n.title)) >= 0.4
   )
   select h.kind, h.id, h.title, h.snippet, h.href, h.rank
     from hits h
