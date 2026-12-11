@@ -65,8 +65,10 @@ const PDF_ROADMAPS: Record<string, PdfRoadmap[]> = {
       url: "https://roadmap.sh/bi-analyst",
     },
   ],
-  "software-engineering": [
+  java: [
     { title: "Java", file: "java", width: 1110, height: 2292, url: "https://roadmap.sh/java" },
+  ],
+  javascript: [
     {
       title: "JavaScript",
       file: "javascript",
@@ -74,6 +76,8 @@ const PDF_ROADMAPS: Record<string, PdfRoadmap[]> = {
       height: 2923,
       url: "https://roadmap.sh/javascript",
     },
+  ],
+  python: [
     {
       title: "Python",
       file: "python",
