@@ -1,23 +1,18 @@
 "use client"
 
 import {
-  Background,
-  BackgroundVariant,
-  Controls,
   Handle,
   Position,
   ReactFlow,
   ReactFlowProvider,
-  useReactFlow,
   type NodeProps,
   type Node,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
-import { Check, Maximize } from "lucide-react"
-import { useCallback, useMemo, useRef, useState } from "react"
+import { Check } from "lucide-react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button"
 import {
   Sheet,
   SheetContent,
@@ -69,67 +64,63 @@ const nodeTypes = { roadmap: RoadmapNodeView }
 
 function Canvas({ nodes: treeNodes }: { nodes: RoadmapTreeNode[] }) {
   const { resolvedTheme } = useTheme()
-  const { setViewport } = useReactFlow()
   const container = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<RoadmapTreeNode | null>(null)
   const graph = useMemo(() => buildRoadmapGraph(treeNodes), [treeNodes])
 
-  /** Fit the diagram's width and start at the top, so long roadmaps stay readable (pan to scroll down). */
-  const recenter = useCallback(
-    (duration = 0) => {
-      const el = container.current
-      if (!el || graph.nodes.length === 0) return
-      const minX = Math.min(...graph.nodes.map((n) => n.position.x))
-      const maxX = Math.max(...graph.nodes.map((n) => n.position.x + (n.width ?? 0)))
-      const minY = Math.min(...graph.nodes.map((n) => n.position.y))
-      const zoom = Math.min(1, Math.max(0.45, (el.clientWidth - 32) / (maxX - minX)))
-      void setViewport(
-        { x: (el.clientWidth - (minX + maxX) * zoom) / 2, y: 24 - minY * zoom, zoom },
-        { duration },
-      )
-    },
-    [graph, setViewport],
+  const [view, setView] = useState<{ zoom: number; x: number; y: number; height: number } | null>(
+    null,
   )
+
+  /** Scale the diagram to the page width and make it as tall as its content, so the page itself scrolls. */
+  useEffect(() => {
+    const el = container.current
+    if (!el || graph.nodes.length === 0) return
+    const minX = Math.min(...graph.nodes.map((n) => n.position.x))
+    const maxX = Math.max(...graph.nodes.map((n) => n.position.x + (n.width ?? 0)))
+    const minY = Math.min(...graph.nodes.map((n) => n.position.y))
+    const maxY = Math.max(...graph.nodes.map((n) => n.position.y + (n.height ?? 0)))
+    const fit = () => {
+      const zoom = Math.min(1.35, (el.clientWidth - 16) / (maxX - minX))
+      setView({
+        zoom,
+        x: (el.clientWidth - (minX + maxX) * zoom) / 2,
+        y: 8 - minY * zoom,
+        height: (maxY - minY) * zoom + 16,
+      })
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [graph])
 
   return (
     <>
-      <div
-        ref={container}
-        className="bg-card relative h-[75dvh] min-h-[420px] overflow-hidden rounded-2xl border"
-      >
-        <ReactFlow
-          nodes={graph.nodes}
-          edges={graph.edges}
-          nodeTypes={nodeTypes}
-          className={resolvedTheme === "dark" ? "dark" : undefined}
-          onInit={() => {
-            // Wait one frame so React Flow has finished measuring before we move the viewport.
-            requestAnimationFrame(() => recenter())
-          }}
-          preventScrolling={false}
-          zoomOnScroll={false}
-          minZoom={0.2}
-          maxZoom={1.6}
-          nodesDraggable={false}
-          nodesConnectable={false}
-          edgesFocusable={false}
-          elementsSelectable
-          proOptions={{ hideAttribution: true }}
-          onNodeClick={(_, node) => setSelected((node.data as RoadmapNodeData).node)}
-          aria-label="Roadmap diagrammasi"
-        >
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
-          <Controls showInteractive={false} showFitView={false} />
-        </ReactFlow>
-        <Button
-          variant="outline"
-          size="sm"
-          className="bg-background absolute top-3 right-3"
-          onClick={() => recenter(300)}
-        >
-          <Maximize className="size-4" aria-hidden />
-          Boshiga qaytish
-        </Button>
+      <div ref={container} className="relative w-full" style={{ height: view?.height ?? 600 }}>
+        {view && (
+          <ReactFlow
+            nodes={graph.nodes}
+            edges={graph.edges}
+            nodeTypes={nodeTypes}
+            className={resolvedTheme === "dark" ? "dark" : undefined}
+            viewport={{ x: view.x, y: view.y, zoom: view.zoom }}
+            onViewportChange={() => {}}
+            panOnDrag={false}
+            panOnScroll={false}
+            zoomOnScroll={false}
+            zoomOnPinch={false}
+            zoomOnDoubleClick={false}
+            preventScrolling={false}
+            nodesDraggable={false}
+            nodesConnectable={false}
+            edgesFocusable={false}
+            elementsSelectable
+            proOptions={{ hideAttribution: true }}
+            onNodeClick={(_, node) => setSelected((node.data as RoadmapNodeData).node)}
+            aria-label="Roadmap diagrammasi"
+          />
+        )}
       </div>
 
       <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
