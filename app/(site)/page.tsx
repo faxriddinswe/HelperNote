@@ -69,17 +69,37 @@ export default async function HomePage() {
             Hammasi
           </Link>
         </div>
-        {sections.length === 0 ? (
-          <p className="text-muted-foreground">Boʻlimlar tez orada qoʻshiladi.</p>
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sections.map(({ articleCount, ...section }, index) => (
-              <Reveal key={section.id} delay={index * 0.05}>
-                <SectionCard section={section} articleCount={articleCount} />
-              </Reveal>
-            ))}
-          </div>
-        )}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              href: "/fanlar",
+              section: {
+                slug: "fanlar",
+                title: "Fanlar",
+                icon: "book-open",
+                description: "1- va 2-semestr fanlari va ma'ruza materiallari.",
+              },
+            },
+            {
+              href: "/roadmap",
+              section: {
+                slug: "roadmap",
+                title: "Roadmaps",
+                icon: "map",
+                description: "Frontend, Backend, AI va boshqa yoʻnalishlar uchun yoʻl xaritalari.",
+              },
+            },
+          ].map(({ href, section }, index) => (
+            <Reveal key={href} delay={index * 0.05}>
+              <SectionCard section={section} href={href} footer={null} />
+            </Reveal>
+          ))}
+          {sections.map(({ articleCount, ...section }, index) => (
+            <Reveal key={section.id} delay={(index + 2) * 0.05}>
+              <SectionCard section={section} articleCount={articleCount} />
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <div>
