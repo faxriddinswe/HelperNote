@@ -14,7 +14,7 @@ import {
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
 import { Check, Maximize } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useCallback, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -69,20 +69,45 @@ const nodeTypes = { roadmap: RoadmapNodeView }
 
 function Canvas({ nodes: treeNodes }: { nodes: RoadmapTreeNode[] }) {
   const { resolvedTheme } = useTheme()
-  const { fitView } = useReactFlow()
+  const { setViewport } = useReactFlow()
+  const container = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<RoadmapTreeNode | null>(null)
   const graph = useMemo(() => buildRoadmapGraph(treeNodes), [treeNodes])
 
+  /** Fit the diagram's width and start at the top, so long roadmaps stay readable (pan to scroll down). */
+  const recenter = useCallback(
+    (duration = 0) => {
+      const el = container.current
+      if (!el || graph.nodes.length === 0) return
+      const minX = Math.min(...graph.nodes.map((n) => n.position.x))
+      const maxX = Math.max(...graph.nodes.map((n) => n.position.x + (n.width ?? 0)))
+      const minY = Math.min(...graph.nodes.map((n) => n.position.y))
+      const zoom = Math.min(1, Math.max(0.45, (el.clientWidth - 32) / (maxX - minX)))
+      void setViewport(
+        { x: (el.clientWidth - (minX + maxX) * zoom) / 2, y: 24 - minY * zoom, zoom },
+        { duration },
+      )
+    },
+    [graph, setViewport],
+  )
+
   return (
     <>
-      <div className="bg-card relative h-[70dvh] min-h-[420px] overflow-hidden rounded-2xl border">
+      <div
+        ref={container}
+        className="bg-card relative h-[75dvh] min-h-[420px] overflow-hidden rounded-2xl border"
+      >
         <ReactFlow
           nodes={graph.nodes}
           edges={graph.edges}
           nodeTypes={nodeTypes}
           className={resolvedTheme === "dark" ? "dark" : undefined}
-          fitView
-          fitViewOptions={{ padding: 0.15, maxZoom: 1 }}
+          onInit={() => {
+            // Wait one frame so React Flow has finished measuring before we move the viewport.
+            requestAnimationFrame(() => recenter())
+          }}
+          preventScrolling={false}
+          zoomOnScroll={false}
           minZoom={0.2}
           maxZoom={1.6}
           nodesDraggable={false}
@@ -100,10 +125,10 @@ function Canvas({ nodes: treeNodes }: { nodes: RoadmapTreeNode[] }) {
           variant="outline"
           size="sm"
           className="bg-background absolute top-3 right-3"
-          onClick={() => fitView({ padding: 0.15, maxZoom: 1, duration: 300 })}
+          onClick={() => recenter(300)}
         >
           <Maximize className="size-4" aria-hidden />
-          Markazga
+          Boshiga qaytish
         </Button>
       </div>
 
