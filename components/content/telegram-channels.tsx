@@ -55,9 +55,15 @@ const GROUPS: Group[] = [
   },
   {
     title: "Boshqa foydali kanallar",
-    channels: ["python_pdp_2026", "yusupovblogs", "PythonMP_2025", "academind1js"].map(
-      (handle) => ({ url: `https://t.me/${handle}` }),
-    ),
+    channels: [
+      ...["python_pdp_2026", "yusupovblogs", "PythonMP_2025", "academind1js"].map((handle) => ({
+        url: `https://t.me/${handle}`,
+      })),
+      {
+        url: "https://t.me/PDP_tengdosh_ustoz_1kurs",
+        title: "Tengdosh ustoz: 1-kurslar guruhi (savol-javob va foydali manbalar)",
+      },
+    ],
   },
 ]
 
