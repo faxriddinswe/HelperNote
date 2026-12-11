@@ -6,7 +6,7 @@ type Group = { title: string; channels: Channel[] }
 // Telegram channels, bots and contacts, grouped by topic. Add new groups here.
 const GROUPS: Group[] = [
   {
-    title: "PDP universitetiga tegishli",
+    title: "PDP universiteti kanallari",
     channels: [
       "PDPU_AcademicAffairs",
       "PDPStudentSupportBot",
@@ -23,6 +23,7 @@ const GROUPS: Group[] = [
       "OdilbekMirzayev",
     ].map((handle) => ({ url: `https://t.me/${handle}` })),
   },
+  { title: "Foydali videolar", channels: [] },
   {
     title: "Boshqa foydali kanallar",
     channels: ["python_pdp_2026", "yusupovblogs", "PythonMP_2025", "academind1js"].map(
@@ -41,7 +42,7 @@ function TelegramIcon({ className }: { className?: string }) {
 
 export function TelegramChannels() {
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-6">
+    <div className="grid items-start gap-10 lg:grid-cols-3 lg:gap-6">
       {GROUPS.map((group) => (
         <section key={group.title} aria-label={group.title}>
           <h2 className="mb-4 text-xl font-semibold">{group.title}</h2>
