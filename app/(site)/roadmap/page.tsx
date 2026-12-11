@@ -10,7 +10,7 @@ import { getTopTracks } from "@/lib/data/public"
 export const metadata: Metadata = {
   title: "Roadmap",
   description:
-    "Foundation va undan keyingi yoʻnalishlar uchun bosqichma-bosqich oʻquv yoʻl xaritalari.",
+    "Dasturlash va tahlil yoʻnalishlari uchun bosqichma-bosqich oʻquv yoʻl xaritalari.",
   alternates: { canonical: "/roadmap" },
 }
 
