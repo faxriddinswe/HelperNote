@@ -1,4 +1,5 @@
 import { ArrowRight, Map } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
 import { Reveal } from "@/components/content/reveal"
@@ -19,33 +20,43 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-20">
-      <section className="space-y-6 pt-6 pb-4 sm:pt-12">
-        <p className="bg-card text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
-          <span className="bg-success size-1.5 rounded-full" aria-hidden />
-          Foundation talabalari uchun
-        </p>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          Universitetdagi birinchi yilingiz uchun{" "}
-          <span className="text-primary-text">aniq yoʻl xaritasi</span>
-        </h1>
-        <p className="text-muted-foreground max-w-2xl text-lg">
-          Imtihonlar, topshiriqlar, grant va karyera yoʻnalishlari haqida kerakli hamma narsa bir
-          joyda.
-        </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Button size="lg" asChild>
-            <Link href="/roadmap">
-              <Map className="size-4" aria-hidden />
-              Roadmapni koʻrish
-            </Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/bolimlar">
-              Boʻlimlarni ochish
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </Button>
+      <section className="flex flex-col-reverse items-center gap-8 pt-6 pb-4 sm:pt-12 lg:flex-row lg:justify-between lg:gap-12">
+        <div className="space-y-6">
+          <p className="bg-card text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
+            <span className="bg-success size-1.5 rounded-full" aria-hidden />
+            Foundation talabalari uchun
+          </p>
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+            Universitetdagi birinchi yilingiz uchun{" "}
+            <span className="text-primary-text">aniq yoʻl xaritasi</span>
+          </h1>
+          <p className="text-muted-foreground max-w-2xl text-lg">
+            Imtihonlar, topshiriqlar, grant va karyera yoʻnalishlari haqida kerakli hamma narsa bir
+            joyda.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button size="lg" asChild>
+              <Link href="/roadmap">
+                <Map className="size-4" aria-hidden />
+                Roadmapni koʻrish
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/bolimlar">
+                Boʻlimlarni ochish
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </Button>
+          </div>
         </div>
+        <Image
+          src="/pdp-logo.jpg"
+          alt="PDP University logotipi"
+          width={640}
+          height={640}
+          priority
+          className="size-40 shrink-0 rounded-full shadow-lg sm:size-56 lg:size-72"
+        />
       </section>
 
       <section aria-labelledby="sections-heading" className="space-y-6">
