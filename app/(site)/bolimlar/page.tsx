@@ -6,7 +6,7 @@ import { getSections } from "@/lib/data/public"
 
 export const metadata: Metadata = {
   title: "Boʻlimlar",
-  description: "Orientatsiya, assignment yozish, imtihonlar, grant va maslahatlar.",
+  description: "Assignment yozish, imtihonlar, grant, foydali kanallar va maslahatlar.",
 }
 
 export default async function SectionsPage() {
