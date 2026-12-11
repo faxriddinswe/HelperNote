@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 
-import { DeadlineCalendar } from "@/components/content/deadline-calendar"
 import { PageIntro } from "@/components/content/page-intro"
-import { getDeadlines } from "@/lib/data/public"
 
 export const metadata: Metadata = {
   title: "Taqvim",
-  description: "Imtihonlar va topshiriq muddatlari: qancha vaqt qolganini koʻring.",
+  description: "2026-2027 oʻquv yili akademik kalendari: imtihon, taʼtil va oʻqish haftalari.",
   alternates: { canonical: "/taqvim" },
 }
 
@@ -55,15 +53,10 @@ const PERIODS: { title: string; items: Period[] }[] = [
   },
 ]
 
-export default async function CalendarPage() {
-  const deadlines = await getDeadlines()
-
+export default function CalendarPage() {
   return (
     <>
-      <PageIntro
-        title="Taqvim"
-        description="Imtihonlar va topshiriq muddatlari. Vaqt Toshkent boʻyicha."
-      />
+      <PageIntro title="Taqvim" description="2026-2027 oʻquv yili akademik kalendari." />
       <a href="/academic-calendar.jpg" target="_blank" rel="noopener noreferrer">
         <Image
           src="/academic-calendar.jpg"
@@ -93,10 +86,6 @@ export default async function CalendarPage() {
             </ul>
           </section>
         ))}
-      </div>
-
-      <div className="max-w-3xl">
-        <DeadlineCalendar deadlines={deadlines} />
       </div>
     </>
   )
