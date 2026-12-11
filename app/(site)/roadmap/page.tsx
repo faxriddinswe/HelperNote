@@ -20,7 +20,7 @@ export default async function RoadmapIndexPage() {
     <>
       <PageIntro
         title="Roadmap"
-        description="Oʻz yoʻnalishingizni tanlang va bosqichma-bosqich oʻrganing."
+        description="2-kursdagi oʻz yoʻnalishingizni tanlang va bosqichma-bosqich oʻrganing."
       />
       {tracks.length === 0 ? (
         <EmptyState icon={Map} title="Roadmaplar tez orada qoʻshiladi" />
