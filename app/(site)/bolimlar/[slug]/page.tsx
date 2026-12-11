@@ -8,7 +8,7 @@ import { GrantContacts } from "@/components/content/grant-contacts"
 import { PageIntro } from "@/components/content/page-intro"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { EmptyState } from "@/components/shared/empty-state"
-import { RichContent } from "@/components/content/rich-content"
+import { TipCards } from "@/components/content/tip-cards"
 import { getArticle, getSectionSlugs, getSectionWithArticles } from "@/lib/data/public"
 
 export async function generateStaticParams() {
@@ -52,10 +52,7 @@ export default async function SectionPage({ params }: PageProps<"/bolimlar/[slug
       {inline.length > 0 ? (
         <div className="space-y-12">
           {inline.map((article) => (
-            <section key={article.id}>
-              <h2 className="mb-4 text-2xl font-semibold">{article.title}</h2>
-              <RichContent html={article.content_html} />
-            </section>
+            <TipCards key={article.id} title={article.title} html={article.content_html} />
           ))}
         </div>
       ) : slug === "foydali-kanallar" ? (
