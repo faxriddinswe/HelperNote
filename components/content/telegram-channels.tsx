@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Globe } from "lucide-react"
 
-type Channel = { url: string }
+type Channel = { url: string; title?: string; kind?: "youtube" | "web" }
 type Group = { title: string; channels: Channel[] }
 
 // Telegram channels, bots and contacts, grouped by topic. Add new groups here.
@@ -23,7 +23,36 @@ const GROUPS: Group[] = [
       "OdilbekMirzayev",
     ].map((handle) => ({ url: `https://t.me/${handle}` })),
   },
-  { title: "Foydali videolar", channels: [] },
+  {
+    title: "Foydali videolar",
+    channels: [
+      {
+        url: "https://www.youtube.com/playlist?list=PLwsopmzfbOn9Lw5D7a26THpBDgAma1Sus",
+        title: "Dasturlash asoslari (pleylist)",
+        kind: "youtube",
+      },
+      {
+        url: "https://www.youtube.com/playlist?list=PLpDyZ4xZcDg_aAzP6pDD1PRsYCSdheveS",
+        title: "HTML’da dasturlash — Ulugbek Samigjonov",
+        kind: "youtube",
+      },
+      {
+        url: "https://www.youtube.com/playlist?list=PLpDyZ4xZcDg_gyII__1jtnE2FEgqpfJU8",
+        title: "CSS — Ulugbek Samigjonov",
+        kind: "youtube",
+      },
+      {
+        url: "https://www.youtube.com/playlist?list=PLQWSb1rBptoImPOdw7t_Etng3gwLgXGEB",
+        title: "0 dan NodeJS va JavaScript — Saud Cyber",
+        kind: "youtube",
+      },
+      {
+        url: "https://sammi.academy/",
+        title: "Sammi Academy — IT va dasturlash kurslari",
+        kind: "web",
+      },
+    ],
+  },
   {
     title: "Boshqa foydali kanallar",
     channels: ["python_pdp_2026", "yusupovblogs", "PythonMP_2025", "academind1js"].map(
@@ -31,6 +60,14 @@ const GROUPS: Group[] = [
     ),
   },
 ]
+
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+    </svg>
+  )
+}
 
 function TelegramIcon({ className }: { className?: string }) {
   return (
@@ -53,7 +90,7 @@ export function TelegramChannels() {
           ) : (
             <ol className="bg-card divide-y rounded-2xl border">
               {group.channels.map((channel, i) => {
-                const handle = channel.url.replace("https://t.me/", "")
+                const label = channel.title ?? `@${channel.url.replace("https://t.me/", "")}`
                 return (
                   <li key={channel.url}>
                     <a
@@ -65,10 +102,24 @@ export function TelegramChannels() {
                       <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
                         {i + 1}
                       </span>
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#229ED9] text-white">
-                        <TelegramIcon className="size-5" />
+                      <span
+                        className={`flex size-9 shrink-0 items-center justify-center rounded-full text-white ${
+                          channel.kind === "youtube"
+                            ? "bg-[#FF0000]"
+                            : channel.kind === "web"
+                              ? "bg-primary"
+                              : "bg-[#229ED9]"
+                        }`}
+                      >
+                        {channel.kind === "youtube" ? (
+                          <YouTubeIcon className="size-5" />
+                        ) : channel.kind === "web" ? (
+                          <Globe className="size-5" aria-hidden />
+                        ) : (
+                          <TelegramIcon className="size-5" />
+                        )}
                       </span>
-                      <span className="min-w-0 flex-1 truncate font-medium">@{handle}</span>
+                      <span className="min-w-0 flex-1 font-medium break-words">{label}</span>
                       <ArrowUpRight
                         className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden
