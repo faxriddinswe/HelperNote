@@ -8,7 +8,8 @@ import { GrantContacts } from "@/components/content/grant-contacts"
 import { PageIntro } from "@/components/content/page-intro"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { EmptyState } from "@/components/shared/empty-state"
-import { getSectionSlugs, getSectionWithArticles } from "@/lib/data/public"
+import { RichContent } from "@/components/content/rich-content"
+import { getArticle, getSectionSlugs, getSectionWithArticles } from "@/lib/data/public"
 
 export async function generateStaticParams() {
   const slugs = await getSectionSlugs().catch(() => [])
@@ -33,6 +34,14 @@ export default async function SectionPage({ params }: PageProps<"/bolimlar/[slug
   const data = await getSectionWithArticles(slug)
   if (!data) notFound()
 
+  // "Maslahatlar" is shown as plain text on the page itself, not as a list of article links.
+  const inline =
+    slug === "maslahatlar"
+      ? (await Promise.all(data.articles.map((a) => getArticle(a.slug))))
+          .filter((x) => x !== null)
+          .map((x) => x.article)
+      : []
+
   return (
     <>
       <Breadcrumbs
@@ -40,7 +49,16 @@ export default async function SectionPage({ params }: PageProps<"/bolimlar/[slug
       />
       <PageIntro title={data.section.title} description={data.section.description} />
       {slug === "grant" && <GrantContacts />}
-      {slug === "foydali-kanallar" ? (
+      {inline.length > 0 ? (
+        <div className="space-y-12">
+          {inline.map((article) => (
+            <section key={article.id}>
+              <h2 className="mb-4 text-2xl font-semibold">{article.title}</h2>
+              <RichContent html={article.content_html} />
+            </section>
+          ))}
+        </div>
+      ) : slug === "foydali-kanallar" ? (
         <TelegramChannels />
       ) : data.articles.length === 0 ? (
         <EmptyState
