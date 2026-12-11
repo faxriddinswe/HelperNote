@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { ArticleList } from "@/components/content/article-list"
 import { TelegramChannels } from "@/components/content/telegram-channels"
+import { GrantContacts } from "@/components/content/grant-contacts"
 import { PageIntro } from "@/components/content/page-intro"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -38,6 +39,7 @@ export default async function SectionPage({ params }: PageProps<"/bolimlar/[slug
         items={[{ label: "Boʻlimlar", href: "/bolimlar" }, { label: data.section.title }]}
       />
       <PageIntro title={data.section.title} description={data.section.description} />
+      {slug === "grant" && <GrantContacts />}
       {slug === "foydali-kanallar" ? (
         <TelegramChannels />
       ) : data.articles.length === 0 ? (

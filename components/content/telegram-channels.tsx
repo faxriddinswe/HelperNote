@@ -69,7 +69,7 @@ function YouTubeIcon({ className }: { className?: string }) {
   )
 }
 
-function TelegramIcon({ className }: { className?: string }) {
+export function TelegramIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
       <path d="M9.78 15.17 9.6 19.6c.5 0 .72-.22.98-.47l2.35-2.25 4.87 3.57c.89.5 1.52.24 1.76-.82l3.2-15c.3-1.36-.49-1.9-1.36-1.57L1.6 10.3c-1.3.5-1.28 1.23-.22 1.55l4.8 1.5L17.3 6.3c.52-.35 1-.16.6.2z" />
