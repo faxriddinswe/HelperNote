@@ -8,7 +8,7 @@ import { getSubjects } from "@/lib/data/public"
 
 export const metadata: Metadata = {
   title: "Fanlar",
-  description: "Foundation fanlari: imtihon formati, asosiy mavzular va maslahatlar.",
+  description: "1-kurs fanlari: materiallar, darslar va foydali havolalar.",
 }
 
 export default async function SubjectsPage() {
@@ -20,7 +20,7 @@ export default async function SubjectsPage() {
 
   return (
     <>
-      <PageIntro title="Fanlar" description="Foundation (1-kurs) fanlari semestr boʻyicha." />
+      <PageIntro title="Fanlar" description="1-kurs fanlari semestr boʻyicha." />
       {subjects.length === 0 ? (
         <EmptyState icon={GraduationCap} title="Fanlar tez orada qoʻshiladi" />
       ) : (
@@ -28,22 +28,29 @@ export default async function SubjectsPage() {
           {semesters
             .filter(({ items }) => items.length > 0)
             .map(({ semester, items }) => (
-              <section
-                key={semester}
-                aria-labelledby={`semester-${semester}`}
-                className="space-y-4"
-              >
-                <h2 id={`semester-${semester}`} className="text-xl font-semibold">
-                  {semester}-semestr
-                </h2>
-                <ul className="grid gap-3">
-                  {items.map((subject) => (
+              <section key={semester} aria-labelledby={`semester-${semester}`}>
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="bg-primary text-primary-foreground flex size-10 items-center justify-center rounded-xl text-lg font-semibold">
+                    {semester}
+                  </span>
+                  <div>
+                    <h2 id={`semester-${semester}`} className="text-xl leading-tight font-semibold">
+                      {semester}-semestr
+                    </h2>
+                    <p className="text-muted-foreground text-sm">{items.length} ta fan</p>
+                  </div>
+                </div>
+                <ol className="bg-card shadow-soft divide-y overflow-hidden rounded-2xl border">
+                  {items.map((subject, i) => (
                     <li key={subject.id}>
                       <Link
                         href={`/fanlar/${subject.slug}`}
-                        className="group bg-card shadow-soft hover:border-primary/40 focus-visible:ring-ring flex h-full items-start justify-between gap-3 rounded-2xl border p-5 transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none"
+                        className="group hover:bg-accent/50 focus-visible:ring-ring flex items-center gap-4 p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
                       >
-                        <span className="space-y-1">
+                        <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
+                          {i + 1}
+                        </span>
+                        <span className="min-w-0 flex-1">
                           <span className="block font-medium">{subject.name}</span>
                           {subject.credits !== null && (
                             <span className="text-muted-foreground block text-sm">
@@ -52,13 +59,13 @@ export default async function SubjectsPage() {
                           )}
                         </span>
                         <ArrowUpRight
-                          className="text-muted-foreground size-4 shrink-0"
+                          className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           aria-hidden
                         />
                       </Link>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </section>
             ))}
         </div>
