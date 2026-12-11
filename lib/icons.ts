@@ -20,7 +20,7 @@ import {
 } from "lucide-react"
 
 /**
- * Icons an admin can pick by (kebab-case lucide) name. A fixed map keeps the
+ * Icons content can reference by (kebab-case lucide) name. A fixed map keeps the
  * public bundle small: we never import the whole lucide icon set.
  */
 export const ICONS: Record<string, LucideIcon> = {

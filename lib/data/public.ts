@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache"
 
+import { sanitizeRichHtml } from "@/lib/sanitize"
 import { createPublicClient } from "@/lib/supabase/public"
 import type {
   Article,
@@ -14,7 +15,7 @@ import type {
 
 /**
  * Read-only queries for public pages. Each one is cached (Cache Components) and tagged
- * "content"; admin Server Actions call updateTag("content") so edits show up immediately.
+ * "content"; entries refresh every minute, so edits made in Supabase appear shortly.
  * The anon client + RLS guarantee only published content is ever returned.
  */
 export const CONTENT_TAG = "content"
@@ -26,7 +27,7 @@ function fail(scope: string, message: string): never {
 export async function getSettings(): Promise<{ telegramUrl: string; siteDescription: string }> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient().from("settings").select("key, value")
   if (error) fail("settings", error.message)
@@ -39,7 +40,7 @@ export async function getSettings(): Promise<{ telegramUrl: string; siteDescript
 export async function getSections(): Promise<(Section & { articleCount: number })[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient()
     .from("sections")
@@ -63,7 +64,7 @@ export async function getSectionWithArticles(
 ): Promise<{ section: Section; articles: ArticleSummary[] } | null> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const supabase = createPublicClient()
   const { data: section, error } = await supabase
@@ -95,7 +96,7 @@ export async function getArticle(slug: string): Promise<{
 } | null> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const supabase = createPublicClient()
   const { data: article, error } = await supabase
@@ -118,7 +119,7 @@ export async function getArticle(slug: string): Promise<{
   const list = siblings ?? []
   const index = list.findIndex((item) => item.slug === slug)
   return {
-    article: rest,
+    article: { ...rest, content_html: sanitizeRichHtml(rest.content_html) },
     section: section ?? { slug: "", title: "" },
     prev: index > 0 ? list[index - 1] : null,
     next: index >= 0 && index < list.length - 1 ? list[index + 1] : null,
@@ -128,7 +129,7 @@ export async function getArticle(slug: string): Promise<{
 export async function getArticleSlugs(): Promise<string[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient().from("articles").select("slug")
   if (error) fail("article slugs", error.message)
@@ -138,7 +139,7 @@ export async function getArticleSlugs(): Promise<string[]> {
 export async function getSectionSlugs(): Promise<string[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient().from("sections").select("slug")
   if (error) fail("section slugs", error.message)
@@ -150,7 +151,7 @@ export type SubjectSummary = Pick<Subject, "id" | "slug" | "name" | "semester" |
 export async function getSubjects(): Promise<SubjectSummary[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient()
     .from("subjects")
@@ -166,7 +167,7 @@ export async function getSubject(
 ): Promise<{ subject: Subject; resources: SubjectResource[] } | null> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const supabase = createPublicClient()
   const { data: subject, error } = await supabase
@@ -184,13 +185,22 @@ export async function getSubject(
     .order("sort_order")
   if (resourcesError) fail("subject resources", resourcesError.message)
 
-  return { subject, resources: resources ?? [] }
+  return {
+    subject: {
+      ...subject,
+      description: sanitizeRichHtml(subject.description),
+      exam_format: sanitizeRichHtml(subject.exam_format),
+      key_topics: sanitizeRichHtml(subject.key_topics),
+      tips: sanitizeRichHtml(subject.tips),
+    },
+    resources: resources ?? [],
+  }
 }
 
 export async function getSubjectSlugs(): Promise<string[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient().from("subjects").select("slug")
   if (error) fail("subject slugs", error.message)
@@ -205,7 +215,7 @@ export type DeadlineItem = Pick<Deadline, "id" | "title" | "description" | "date
 export async function getDeadlines(): Promise<DeadlineItem[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient()
     .from("deadlines")
@@ -224,7 +234,7 @@ export type TrackSummary = Pick<
 export async function getTopTracks(): Promise<TrackSummary[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient()
     .from("tracks")
@@ -250,7 +260,7 @@ export interface TrackData {
 export async function getTrackData(slug: string, parentSlug?: string): Promise<TrackData | null> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const supabase = createPublicClient()
   const { data: track, error } = await supabase
@@ -294,6 +304,7 @@ export async function getTrackData(slug: string, parentSlug?: string): Promise<T
     children: children ?? [],
     nodes: (nodes ?? []).map(({ node_resources, ...node }) => ({
       ...node,
+      description: sanitizeRichHtml(node.description),
       resources: [...node_resources].sort((a, b) => a.sort_order - b.sort_order),
     })),
   }
@@ -303,7 +314,7 @@ export async function getTrackData(slug: string, parentSlug?: string): Promise<T
 export async function getTrackPaths(): Promise<{ slug: string; parentSlug: string | null }[]> {
   "use cache"
   cacheTag(CONTENT_TAG)
-  cacheLife("hours")
+  cacheLife("minutes")
 
   const { data, error } = await createPublicClient().from("tracks").select("slug, parent_id, id")
   if (error) fail("track paths", error.message)

@@ -6,7 +6,7 @@ import Link from "next/link"
 import { Skeleton } from "@/components/ui/skeleton"
 import { formatCountdown, formatDateTime } from "@/lib/format"
 import type { DeadlineItem } from "@/lib/data/public"
-import { deadlineTypeLabels } from "@/lib/validation/content"
+import { deadlineTypeLabels } from "@/lib/labels"
 import { cn } from "@/lib/utils"
 import { useNow } from "./use-now"
 

@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import type { DeadlineItem } from "@/lib/data/public"
 import { formatCountdown, formatDateTime, monthGroup } from "@/lib/format"
 import { cn } from "@/lib/utils"
-import { deadlineTypeLabels, deadlineTypes } from "@/lib/validation/content"
+import { deadlineTypeLabels, deadlineTypes } from "@/lib/labels"
 import { useNow } from "./use-now"
 
 type Filter = "all" | (typeof deadlineTypes)[number]

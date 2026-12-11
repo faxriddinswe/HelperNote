@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { resourceTypeLabels, type ResourceKind } from "@/lib/validation/common"
+import { resourceTypeLabels, type ResourceKind } from "@/lib/labels"
 
 export const RESOURCE_ICONS: Record<string, LucideIcon> = {
   book: BookOpen,

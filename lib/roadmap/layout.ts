@@ -18,7 +18,7 @@ export interface RoadmapGraph {
 }
 
 /**
- * Auto layout, so admins never enter coordinates.
+ * Auto layout, so coordinates are never entered by hand.
  *
  * Topics form a vertical spine laid out by dagre. Each topic's subtopics are stacked
  * beside it (alternating right/left); that stack's height is fed to dagre as the topic's

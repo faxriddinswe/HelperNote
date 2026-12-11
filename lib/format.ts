@@ -1,4 +1,4 @@
-import { SITE_TIME_ZONE } from "@/lib/datetime"
+import { SITE_TIME_ZONE } from "@/lib/labels"
 
 const MONTHS = [
   "yanvar",
