@@ -9,26 +9,84 @@ import { NamedIcon } from "@/components/shared/named-icon"
 import type { TrackData } from "@/lib/data/public"
 import { RoadmapView } from "./roadmap-view"
 
-/** Official roadmap.sh pages, linked (not copied) so students can open the full original. */
-const EXTERNAL_ROADMAPS: Record<string, string> = {
-  frontend: "https://roadmap.sh/frontend",
-  backend: "https://roadmap.sh/backend",
-  ai: "https://roadmap.sh/ai-data-scientist",
-  "data-analytics": "https://roadmap.sh/data-analyst",
-  "business-analytics": "https://roadmap.sh/bi-analyst",
+type PdfRoadmap = {
+  title: string
+  file: string
+  width: number
+  height: number
+  /** Original roadmap.sh page, linked so students can open the full version. */
+  url: string
 }
 
 /** roadmap.sh PDF exports, used with their permission. Files live in /public/roadmaps. */
-const PDF_ROADMAPS: Record<string, { file: string; width: number; height: number }> = {
-  frontend: { file: "frontend", width: 1217, height: 3582 },
-  backend: { file: "backend", width: 1110, height: 4011 },
-  ai: { file: "ai-data-scientist", width: 1110, height: 2452 },
-  "data-analytics": { file: "data-analyst", width: 1110, height: 3038 },
-  "business-analytics": { file: "bi-analyst", width: 1110, height: 5867 },
+const PDF_ROADMAPS: Record<string, PdfRoadmap[]> = {
+  frontend: [
+    {
+      title: "Frontend",
+      file: "frontend",
+      width: 1217,
+      height: 3582,
+      url: "https://roadmap.sh/frontend",
+    },
+  ],
+  backend: [
+    {
+      title: "Backend",
+      file: "backend",
+      width: 1110,
+      height: 4011,
+      url: "https://roadmap.sh/backend",
+    },
+  ],
+  ai: [
+    {
+      title: "AI",
+      file: "ai-data-scientist",
+      width: 1110,
+      height: 2452,
+      url: "https://roadmap.sh/ai-data-scientist",
+    },
+  ],
+  "data-analytics": [
+    {
+      title: "Data Analytics",
+      file: "data-analyst",
+      width: 1110,
+      height: 3038,
+      url: "https://roadmap.sh/data-analyst",
+    },
+  ],
+  "business-analytics": [
+    {
+      title: "Business Analytics",
+      file: "bi-analyst",
+      width: 1110,
+      height: 5867,
+      url: "https://roadmap.sh/bi-analyst",
+    },
+  ],
+  "software-engineering": [
+    { title: "Java", file: "java", width: 1110, height: 2292, url: "https://roadmap.sh/java" },
+    {
+      title: "JavaScript",
+      file: "javascript",
+      width: 1110,
+      height: 2923,
+      url: "https://roadmap.sh/javascript",
+    },
+    {
+      title: "Python",
+      file: "python",
+      width: 1137,
+      height: 1869,
+      url: "https://roadmap.sh/python",
+    },
+  ],
 }
 
 export function TrackPage({ data }: { data: TrackData }) {
   const { track, parent, children, nodes } = data
+  const pdfs = PDF_ROADMAPS[track.slug] ?? []
   const base = parent ? `/roadmap/${parent.slug}` : "/roadmap"
 
   return (
@@ -67,19 +125,20 @@ export function TrackPage({ data }: { data: TrackData }) {
         </section>
       )}
 
-      {PDF_ROADMAPS[track.slug] && (
-        <section aria-label="Roadmap (PDF)" className="mb-12">
+      {pdfs.map((pdf) => (
+        <section key={pdf.file} aria-label={`${pdf.title} roadmap`} className="mb-16">
+          {pdfs.length > 1 && <h2 className="mb-4 text-2xl font-semibold">{pdf.title}</h2>}
           <Image
-            src={`/roadmaps/${PDF_ROADMAPS[track.slug].file}.png`}
-            alt={`${track.title} roadmap diagrammasi`}
-            width={PDF_ROADMAPS[track.slug].width}
-            height={PDF_ROADMAPS[track.slug].height}
+            src={`/roadmaps/${pdf.file}.png`}
+            alt={`${pdf.title} roadmap diagrammasi`}
+            width={pdf.width}
+            height={pdf.height}
             sizes="(min-width: 1024px) 900px, 100vw"
             className="mx-auto h-auto w-full max-w-4xl rounded-xl border bg-white"
           />
           <p className="mt-3 text-center text-sm">
             <a
-              href={`/roadmaps/${PDF_ROADMAPS[track.slug].file}.pdf`}
+              href={`/roadmaps/${pdf.file}.pdf`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary-text underline underline-offset-4"
@@ -88,10 +147,21 @@ export function TrackPage({ data }: { data: TrackData }) {
             </a>
             <span className="text-muted-foreground"> · Manba: roadmap.sh</span>
           </p>
+          <div className="mt-4 flex justify-center">
+            <a
+              href={pdf.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-card hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <ExternalLink className="size-4" aria-hidden />
+              Roadmapni koʻrish
+            </a>
+          </div>
         </section>
-      )}
+      ))}
 
-      {PDF_ROADMAPS[track.slug] ? null : nodes.length > 0 ? (
+      {pdfs.length > 0 ? null : nodes.length > 0 ? (
         <RoadmapView nodes={nodes} />
       ) : (
         children.length === 0 && (
@@ -101,20 +171,6 @@ export function TrackPage({ data }: { data: TrackData }) {
             description="Tez orada qoʻshiladi."
           />
         )
-      )}
-
-      {EXTERNAL_ROADMAPS[track.slug] && (
-        <div className="mt-8 flex justify-center">
-          <a
-            href={EXTERNAL_ROADMAPS[track.slug]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-card hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <ExternalLink className="size-4" aria-hidden />
-            Roadmapni koʻrish
-          </a>
-        </div>
       )}
     </>
   )
