@@ -6,7 +6,7 @@ import { Dialog } from "radix-ui"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
-import { navItems } from "@/lib/site"
+import { extraNavItems, navItems } from "@/lib/site"
 import { useSearch } from "@/lib/search"
 import { cleanSnippet, KIND_ICONS, kindLabel } from "./result-list"
 
@@ -63,7 +63,7 @@ export function CommandPalette({
                   heading="Sahifalar"
                   className="text-muted-foreground text-xs [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5"
                 >
-                  {navItems.map((item) => (
+                  {[...navItems, ...extraNavItems].map((item) => (
                     <Command.Item
                       key={item.href}
                       value={item.href}

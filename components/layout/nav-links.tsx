@@ -7,35 +7,31 @@ import { navItems } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 export function isActive(pathname: string, href: string) {
-  return href === "/"
-    ? pathname === "/"
-    : pathname.startsWith(href.split("/").slice(0, 2).join("/"))
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
 }
 
 export function DesktopNav() {
   const pathname = usePathname()
   return (
-    <nav aria-label="Asosiy navigatsiya" className="hidden items-center gap-1 md:flex">
-      {navItems
-        .filter((i) => i.href !== "/")
-        .map((item) => {
-          const active = isActive(pathname, item.href)
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "focus-visible:ring-ring rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none",
-                active
-                  ? "bg-accent text-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {item.label}
-            </Link>
-          )
-        })}
+    <nav aria-label="Asosiy navigatsiya" className="hidden items-center gap-1 lg:flex">
+      {navItems.map((item) => {
+        const active = isActive(pathname, item.href)
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "focus-visible:ring-ring rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none",
+              active
+                ? "bg-accent text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {item.label}
+          </Link>
+        )
+      })}
     </nav>
   )
 }
@@ -45,13 +41,13 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobil navigatsiya"
-      className="bg-background/90 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="bg-background/90 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+      <ul className="mx-auto flex max-w-xl overflow-x-auto">
         {navItems.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href)
           return (
-            <li key={href}>
+            <li key={href} className="min-w-[76px] flex-1">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}

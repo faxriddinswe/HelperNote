@@ -1,13 +1,13 @@
 import Link from "next/link"
 
 import { getSettings } from "@/lib/data/public"
-import { navItems, siteConfig } from "@/lib/site"
+import { extraNavItems, navItems, siteConfig } from "@/lib/site"
 import { Logo } from "./logo"
 
 export async function SiteFooter() {
   const { telegramUrl } = await getSettings()
   return (
-    <footer className="mt-24 border-t pb-20 md:pb-0">
+    <footer className="mt-24 border-t pb-20 lg:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr]">
         <div className="space-y-3">
           <Logo />
@@ -15,7 +15,7 @@ export async function SiteFooter() {
         </div>
         <nav aria-label="Pastki navigatsiya">
           <ul className="grid grid-cols-2 gap-2 text-sm">
-            {navItems.map((item) => (
+            {[...navItems, ...extraNavItems].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
