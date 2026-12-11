@@ -55,6 +55,9 @@ export default async function SubjectPage({ params }: PageProps<"/fanlar/[slug]"
 
       <div className="space-y-12">
         <RichContent html={subject.description} />
+        {!subject.description.trim() && sections.length === 0 && resources.length === 0 && (
+          <p className="text-muted-foreground">Bu fan haqida maʼlumot tez orada qoʻshiladi.</p>
+        )}
         {sections.map((section) => (
           <section key={section.id} aria-labelledby={`${section.id}-heading`} className="space-y-4">
             <h2 id={`${section.id}-heading`} className="text-2xl font-semibold">
