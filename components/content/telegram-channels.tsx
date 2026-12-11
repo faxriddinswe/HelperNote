@@ -23,7 +23,12 @@ const GROUPS: Group[] = [
       "OdilbekMirzayev",
     ].map((handle) => ({ url: `https://t.me/${handle}` })),
   },
-  { title: "Boshqa foydali kanallar", channels: [] },
+  {
+    title: "Boshqa foydali kanallar",
+    channels: ["python_pdp_2026", "yusupovblogs", "PythonMP_2025", "academind1js"].map(
+      (handle) => ({ url: `https://t.me/${handle}` }),
+    ),
+  },
 ]
 
 function TelegramIcon({ className }: { className?: string }) {
