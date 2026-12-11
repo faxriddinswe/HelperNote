@@ -7,7 +7,7 @@ import { Logo } from "./logo"
 export async function SiteFooter() {
   const { telegramUrl } = await getSettings()
   return (
-    <footer className="mt-24 border-t pb-20 lg:pb-0">
+    <footer className="mt-24 border-t pb-20 xl:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr]">
         <div className="space-y-3">
           <Logo />

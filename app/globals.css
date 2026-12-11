@@ -119,6 +119,8 @@
     @apply border-border outline-ring/50;
   }
   html {
+    /* Slightly larger than the 16px default: every rem-based size scales with it. */
+    font-size: 112.5%;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }

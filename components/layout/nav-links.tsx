@@ -13,7 +13,7 @@ export function isActive(pathname: string, href: string) {
 export function DesktopNav() {
   const pathname = usePathname()
   return (
-    <nav aria-label="Asosiy navigatsiya" className="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Asosiy navigatsiya" className="hidden items-center gap-1 xl:flex">
       {navItems.map((item) => {
         const active = isActive(pathname, item.href)
         return (
@@ -41,7 +41,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobil navigatsiya"
-      className="bg-background/90 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="bg-background/90 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur xl:hidden"
     >
       <ul className="mx-auto flex max-w-xl overflow-x-auto">
         {navItems.map(({ href, label, icon: Icon }) => {

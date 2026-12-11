@@ -12,10 +12,10 @@ export async function SiteHeader() {
 
   return (
     <header className="bg-background/80 sticky top-0 z-30 border-b backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
         <Logo />
         <DesktopNav />
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-1 xl:justify-self-end">
           <SearchTrigger />
           <ThemeToggle />
           {telegramUrl && (
