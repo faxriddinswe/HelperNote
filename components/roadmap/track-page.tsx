@@ -57,18 +57,6 @@ export function TrackPage({ data }: { data: TrackData }) {
         </section>
       )}
 
-      {EXTERNAL_ROADMAPS[track.slug] && (
-        <a
-          href={EXTERNAL_ROADMAPS[track.slug]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-card hover:border-primary/40 focus-visible:ring-ring mb-6 inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-        >
-          <ExternalLink className="size-4" aria-hidden />
-          roadmap.sh saytidagi toʻliq versiyasi
-        </a>
-      )}
-
       {nodes.length > 0 ? (
         <RoadmapView nodes={nodes} />
       ) : (
@@ -79,6 +67,20 @@ export function TrackPage({ data }: { data: TrackData }) {
             description="Tez orada qoʻshiladi."
           />
         )
+      )}
+
+      {EXTERNAL_ROADMAPS[track.slug] && (
+        <div className="mt-8 flex justify-center">
+          <a
+            href={EXTERNAL_ROADMAPS[track.slug]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-card hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <ExternalLink className="size-4" aria-hidden />
+            Roadmapni koʻrish
+          </a>
+        </div>
       )}
     </>
   )
