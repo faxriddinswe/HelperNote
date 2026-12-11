@@ -32,10 +32,10 @@ export const navItems: NavItem[] = [
   { href: "/bolimlar/grant", label: "Grant", icon: Award },
   { href: "/bolimlar/foydali-kanallar", label: "Foydali kanallar", icon: Megaphone },
   { href: "/bolimlar/maslahatlar", label: "Maslahatlar", icon: Lightbulb },
+  { href: "/taqvim", label: "Taqvim", icon: CalendarDays },
 ]
 
 /** Pages reachable from the footer and search palette but not shown in the top bar. */
 export const extraNavItems: NavItem[] = [
   { href: "/bolimlar", label: "Barcha boʻlimlar", icon: FileText },
-  { href: "/taqvim", label: "Taqvim", icon: CalendarDays },
 ]
