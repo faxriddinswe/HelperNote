@@ -235,15 +235,14 @@
 /* Roadmap diagram edges */
 .react-flow .roadmap-edge-spine .react-flow__edge-path,
 .react-flow .roadmap-edge-branch .react-flow__edge-path {
-  stroke: var(--border);
+  stroke: #2b78e4;
   stroke-width: 2;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
 }
 .react-flow .roadmap-edge-spine .react-flow__edge-path {
-  stroke: var(--primary);
   stroke-width: 3;
-}
-.react-flow .roadmap-edge-optional .react-flow__edge-path {
-  stroke-dasharray: 5 5;
+  stroke-dasharray: none;
 }
 .react-flow {
   --xy-background-color: transparent;

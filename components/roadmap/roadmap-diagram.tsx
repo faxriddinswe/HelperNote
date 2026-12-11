@@ -49,16 +49,16 @@ function RoadmapNodeView({ data }: NodeProps<FlowNode>) {
         type="button"
         className={cn(
           "shadow-soft focus-visible:ring-ring flex size-full items-center justify-center gap-2 rounded-xl border px-4 text-center text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
-          kind === "topic" &&
-            "border-primary bg-primary text-primary-foreground hover:bg-primary/90 text-base",
-          kind === "subtopic" && "bg-card hover:border-primary/50",
-          kind === "recommended" &&
-            "border-success/50 bg-success-soft text-success-text hover:border-success",
-          kind === "optional" &&
-            "bg-card text-muted-foreground hover:border-primary/50 border-dashed",
+          kind === "topic" && "border-black bg-[#ffff00] text-base text-black hover:bg-[#f2f200]",
+          kind !== "topic" && "border-black bg-[#ffe599] text-black hover:bg-[#ffd966]",
+          kind === "optional" && "border-dashed",
         )}
       >
-        {kind === "recommended" && <Check className="size-4 shrink-0" aria-hidden />}
+        {kind === "recommended" && (
+          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#8a4fff] text-white">
+            <Check className="size-3" strokeWidth={3} aria-hidden />
+          </span>
+        )}
         <span className="line-clamp-2">{node.title}</span>
       </button>
     </>

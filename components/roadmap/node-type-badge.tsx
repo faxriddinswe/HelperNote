@@ -4,10 +4,16 @@ import { NODE_TYPE_LABELS, type NodeKind } from "@/lib/roadmap/node-types"
 import { cn } from "@/lib/utils"
 
 const STYLES: Record<NodeKind, { icon: typeof Circle; className: string }> = {
-  topic: { icon: Layers, className: "bg-primary-soft text-primary-text" },
-  subtopic: { icon: Circle, className: "bg-muted text-muted-foreground" },
-  recommended: { icon: Check, className: "bg-success-soft text-success-text" },
-  optional: { icon: CircleDashed, className: "border border-dashed text-muted-foreground" },
+  topic: { icon: Layers, className: "border border-black bg-[#ffff00] text-black" },
+  subtopic: { icon: Circle, className: "border border-black bg-[#ffe599] text-black" },
+  recommended: {
+    icon: Check,
+    className: "border border-black bg-[#ffe599] text-black [&>svg]:text-[#8a4fff]",
+  },
+  optional: {
+    icon: CircleDashed,
+    className: "border border-dashed border-black bg-[#ffe599] text-black",
+  },
 }
 
 export function NodeTypeBadge({ kind }: { kind: NodeKind }) {
