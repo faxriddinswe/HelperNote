@@ -21,7 +21,7 @@ export function SectionCard({
   return (
     <Link
       href={href ?? `/bolimlar/${section.slug}`}
-      className="group bg-card shadow-soft hover:border-primary/40 focus-visible:ring-ring relative flex h-full flex-col gap-4 rounded-2xl border p-5 transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none"
+      className="group glass shadow-soft hover:border-primary/40 focus-visible:ring-ring relative flex h-full flex-col gap-4 rounded-3xl border p-5 transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none"
     >
       <div className="flex items-start justify-between">
         <span className="bg-primary-soft text-primary-text flex size-10 items-center justify-center rounded-xl">

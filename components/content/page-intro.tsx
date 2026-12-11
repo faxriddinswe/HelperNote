@@ -10,9 +10,11 @@ export function PageIntro({
   children?: ReactNode
 }) {
   return (
-    <header className="mb-10 max-w-2xl space-y-3">
-      <h1 className="text-3xl font-semibold sm:text-4xl">{title}</h1>
-      {description && <p className="text-muted-foreground text-lg">{description}</p>}
+    <header className="mb-12 max-w-3xl space-y-4">
+      <h1 className="text-[2.1rem] leading-[1.05] font-semibold tracking-tight sm:text-7xl sm:leading-[1.02]">
+        {title}
+      </h1>
+      {description && <p className="text-muted-foreground text-lg sm:text-xl">{description}</p>}
       {children}
     </header>
   )

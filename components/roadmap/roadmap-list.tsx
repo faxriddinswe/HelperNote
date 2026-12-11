@@ -10,7 +10,7 @@ function Item({ node, topic }: { node: RoadmapTreeNode; topic?: boolean }) {
   return (
     <details
       className={cn(
-        "group bg-card rounded-xl border",
+        "group glass rounded-xl border",
         node.node_type === "optional" && "border-dashed",
       )}
     >

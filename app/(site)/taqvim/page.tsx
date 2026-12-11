@@ -71,7 +71,7 @@ export default function CalendarPage() {
 
       <div className="mb-12 grid gap-6 sm:grid-cols-2">
         {PERIODS.map((group) => (
-          <section key={group.title} className="bg-card rounded-xl border p-5">
+          <section key={group.title} className="glass rounded-xl border p-5">
             <h2 className="mb-3 text-lg font-semibold">{group.title}</h2>
             <ul className="space-y-2 text-sm">
               {group.items.map((item) => (

@@ -75,6 +75,8 @@ function YouTubeIcon({ className }: { className?: string }) {
   )
 }
 
+export const CHANNEL_COUNT = GROUPS.reduce((n, g) => n + g.channels.length, 0)
+
 export function TelegramIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
@@ -90,11 +92,11 @@ export function TelegramChannels() {
         <section key={group.title} aria-label={group.title} className="min-w-0">
           <h2 className="mb-4 text-xl font-semibold">{group.title}</h2>
           {group.channels.length === 0 ? (
-            <p className="text-muted-foreground bg-card rounded-2xl border p-5 text-sm">
+            <p className="text-muted-foreground glass rounded-3xl border p-5 text-sm">
               Tez orada qoʻshiladi.
             </p>
           ) : (
-            <ol className="bg-card divide-y rounded-2xl border">
+            <ol className="glass divide-y rounded-3xl border">
               {group.channels.map((channel, i) => {
                 const label = channel.title ?? `@${channel.url.replace("https://t.me/", "")}`
                 return (

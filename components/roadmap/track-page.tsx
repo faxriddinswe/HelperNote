@@ -124,7 +124,7 @@ export function TrackPage({ data }: { data: TrackData }) {
               <li key={child.id}>
                 <Link
                   href={`/roadmap/${track.slug}/${child.slug}`}
-                  className="bg-card hover:border-primary/40 focus-visible:ring-ring flex h-full items-center gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  className="glass hover:border-primary/40 focus-visible:ring-ring flex h-full items-center gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                   <span className="bg-primary-soft text-primary-text flex size-10 shrink-0 items-center justify-center rounded-lg">
                     <NamedIcon name={child.icon} className="size-5" aria-hidden />
@@ -175,7 +175,7 @@ export function TrackPage({ data }: { data: TrackData }) {
                 href={pdf.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-card hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="glass hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <ExternalLink className="size-4" aria-hidden />
                 Roadmapni koʻrish

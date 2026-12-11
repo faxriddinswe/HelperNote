@@ -6,7 +6,7 @@ import type { ArticleSummary } from "@/lib/data/public"
 
 export function ArticleList({ articles }: { articles: ArticleSummary[] }) {
   return (
-    <ul className="bg-card divide-y rounded-2xl border">
+    <ul className="glass divide-y rounded-3xl border">
       {articles.map((article) => (
         <li key={article.id}>
           <Link

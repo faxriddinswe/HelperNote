@@ -10,7 +10,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <SearchProvider>
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 pb-10 sm:px-6 sm:pt-14">
         {children}
       </main>
       <SiteFooter />

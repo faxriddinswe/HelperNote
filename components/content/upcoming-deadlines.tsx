@@ -48,7 +48,7 @@ export function UpcomingDeadlines({
           <li key={deadline.id}>
             <Link
               href="/taqvim"
-              className="bg-card hover:border-primary/40 focus-visible:ring-ring flex items-center gap-4 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="glass hover:border-primary/40 focus-visible:ring-ring flex items-center gap-4 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{deadline.title}</p>

@@ -10,7 +10,7 @@ const LINKS = [
 
 export function GrantContacts() {
   return (
-    <section aria-label="Rasmiy aloqa" className="bg-card mb-8 rounded-2xl border p-5">
+    <section aria-label="Rasmiy aloqa" className="glass mb-8 rounded-3xl border p-5">
       <h2 className="text-lg font-semibold">Rasmiy maʼlumot olish</h2>
       <p className="text-muted-foreground mt-1 text-sm">
         Grant shartlari va muddatlari oʻzgarib turadi. Aniq maʼlumot uchun quyidagilarga murojaat

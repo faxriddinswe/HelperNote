@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react"
 import Link from "next/link"
 
 export interface Crumb {
@@ -8,11 +7,11 @@ export interface Crumb {
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Joylashuv" className="text-muted-foreground mb-6 text-sm">
+    <nav aria-label="Joylashuv" className="text-muted-foreground mb-8 text-sm">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((item, index) => (
           <li key={item.label} className="flex items-center gap-1.5">
-            {index > 0 && <ChevronRight className="size-3.5" aria-hidden />}
+            {index > 0 && <span aria-hidden>/</span>}
             {item.href ? (
               <Link
                 href={item.href}

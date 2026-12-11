@@ -64,7 +64,7 @@ export function ResourceList({ resources }: { resources: ResourceItem[] }) {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group bg-card hover:border-primary/40 focus-visible:ring-ring flex items-start justify-between gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                      className="group glass hover:border-primary/40 focus-visible:ring-ring flex items-start justify-between gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium">{item.title}</span>

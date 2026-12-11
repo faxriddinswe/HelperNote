@@ -40,7 +40,7 @@ export default async function SubjectsPage() {
                     <p className="text-muted-foreground text-sm">{items.length} ta fan</p>
                   </div>
                 </div>
-                <ol className="bg-card shadow-soft divide-y overflow-hidden rounded-2xl border">
+                <ol className="glass shadow-soft divide-y overflow-hidden rounded-3xl border">
                   {items.map((subject, i) => (
                     <li key={subject.id}>
                       <Link

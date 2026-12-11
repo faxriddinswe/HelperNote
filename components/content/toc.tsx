@@ -54,7 +54,7 @@ export function Toc({ items, variant }: { items: TocItem[]; variant: "mobile" | 
 
   if (variant === "mobile") {
     return (
-      <details className="group bg-card mb-8 rounded-xl border">
+      <details className="group glass mb-8 rounded-xl border">
         <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium">
           Mundarija
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />

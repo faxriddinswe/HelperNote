@@ -30,7 +30,7 @@ export default async function RoadmapIndexPage() {
             <li key={track.id}>
               <Link
                 href={`/roadmap/${track.slug}`}
-                className="bg-card shadow-soft hover:border-primary/40 focus-visible:ring-ring flex h-full flex-col gap-4 rounded-2xl border p-5 transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none"
+                className="glass shadow-soft hover:border-primary/40 focus-visible:ring-ring flex h-full flex-col gap-4 rounded-3xl border p-5 transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none"
               >
                 <span className="bg-primary-soft text-primary-text flex size-10 items-center justify-center rounded-xl">
                   <NamedIcon name={track.icon} className="size-5" aria-hidden />

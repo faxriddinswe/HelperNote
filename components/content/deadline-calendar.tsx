@@ -17,7 +17,7 @@ function DeadlineRow({ deadline, now }: { deadline: DeadlineItem; now: number })
   return (
     <li
       className={cn(
-        "bg-card flex items-start gap-4 rounded-xl border p-4",
+        "glass flex items-start gap-4 rounded-xl border p-4",
         countdown.past && "opacity-60",
       )}
     >

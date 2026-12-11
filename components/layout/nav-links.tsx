@@ -13,7 +13,7 @@ export function isActive(pathname: string, href: string) {
 export function DesktopNav() {
   const pathname = usePathname()
   return (
-    <nav aria-label="Asosiy navigatsiya" className="hidden items-center gap-1 xl:flex">
+    <nav aria-label="Asosiy navigatsiya" className="mx-auto hidden items-center gap-0.5 xl:flex">
       {navItems.map((item) => {
         const active = isActive(pathname, item.href)
         return (
@@ -22,9 +22,9 @@ export function DesktopNav() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "focus-visible:ring-ring rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none",
+              "focus-visible:ring-ring rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none",
               active
-                ? "bg-accent text-foreground font-medium"
+                ? "bg-primary-soft text-primary-text font-medium"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -41,7 +41,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobil navigatsiya"
-      className="bg-background/90 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur xl:hidden"
+      className="glass fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur xl:hidden"
     >
       <ul className="mx-auto flex max-w-xl overflow-x-auto">
         {navItems.map(({ href, label, icon: Icon }) => {
