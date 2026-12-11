@@ -1,4 +1,4 @@
-import { Map } from "lucide-react"
+import { ExternalLink, Map } from "lucide-react"
 import Link from "next/link"
 
 import { PageIntro } from "@/components/content/page-intro"
@@ -7,6 +7,15 @@ import { EmptyState } from "@/components/shared/empty-state"
 import { NamedIcon } from "@/components/shared/named-icon"
 import type { TrackData } from "@/lib/data/public"
 import { RoadmapView } from "./roadmap-view"
+
+/** Official roadmap.sh pages, linked (not copied) so students can open the full original. */
+const EXTERNAL_ROADMAPS: Record<string, string> = {
+  frontend: "https://roadmap.sh/frontend",
+  backend: "https://roadmap.sh/backend",
+  ai: "https://roadmap.sh/ai-data-scientist",
+  "data-analytics": "https://roadmap.sh/data-analyst",
+  "business-analytics": "https://roadmap.sh/bi-analyst",
+}
 
 export function TrackPage({ data }: { data: TrackData }) {
   const { track, parent, children, nodes } = data
@@ -46,6 +55,18 @@ export function TrackPage({ data }: { data: TrackData }) {
             ))}
           </ul>
         </section>
+      )}
+
+      {EXTERNAL_ROADMAPS[track.slug] && (
+        <a
+          href={EXTERNAL_ROADMAPS[track.slug]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-card hover:border-primary/40 focus-visible:ring-ring mb-6 inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+          <ExternalLink className="size-4" aria-hidden />
+          roadmap.sh saytidagi toʻliq versiyasi
+        </a>
       )}
 
       {nodes.length > 0 ? (
