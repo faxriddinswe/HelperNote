@@ -23,6 +23,7 @@ const GROUPS: Group[] = [
       "OdilbekMirzayev",
     ].map((handle) => ({ url: `https://t.me/${handle}` })),
   },
+  { title: "Boshqa foydali kanallar", channels: [] },
 ]
 
 function TelegramIcon({ className }: { className?: string }) {
@@ -35,37 +36,43 @@ function TelegramIcon({ className }: { className?: string }) {
 
 export function TelegramChannels() {
   return (
-    <div className="space-y-10">
+    <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-6">
       {GROUPS.map((group) => (
         <section key={group.title} aria-label={group.title}>
           <h2 className="mb-4 text-xl font-semibold">{group.title}</h2>
-          <ol className="bg-card divide-y rounded-2xl border">
-            {group.channels.map((channel, i) => {
-              const handle = channel.url.replace("https://t.me/", "")
-              return (
-                <li key={channel.url}>
-                  <a
-                    href={channel.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group hover:bg-accent/50 focus-visible:ring-ring flex items-center gap-4 p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
-                  >
-                    <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
-                      {i + 1}
-                    </span>
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#229ED9] text-white">
-                      <TelegramIcon className="size-5" />
-                    </span>
-                    <span className="min-w-0 flex-1 truncate font-medium">@{handle}</span>
-                    <ArrowUpRight
-                      className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden
-                    />
-                  </a>
-                </li>
-              )
-            })}
-          </ol>
+          {group.channels.length === 0 ? (
+            <p className="text-muted-foreground bg-card rounded-2xl border p-5 text-sm">
+              Tez orada qoʻshiladi.
+            </p>
+          ) : (
+            <ol className="bg-card divide-y rounded-2xl border">
+              {group.channels.map((channel, i) => {
+                const handle = channel.url.replace("https://t.me/", "")
+                return (
+                  <li key={channel.url}>
+                    <a
+                      href={channel.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group hover:bg-accent/50 focus-visible:ring-ring flex items-center gap-4 p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+                    >
+                      <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
+                        {i + 1}
+                      </span>
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#229ED9] text-white">
+                        <TelegramIcon className="size-5" />
+                      </span>
+                      <span className="min-w-0 flex-1 truncate font-medium">@{handle}</span>
+                      <ArrowUpRight
+                        className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </a>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
         </section>
       ))}
     </div>
