@@ -24,7 +24,7 @@ export default async function SubjectsPage() {
       {subjects.length === 0 ? (
         <EmptyState icon={GraduationCap} title="Fanlar tez orada qoʻshiladi" />
       ) : (
-        <div className="space-y-12">
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-6">
           {semesters
             .filter(({ items }) => items.length > 0)
             .map(({ semester, items }) => (
@@ -36,7 +36,7 @@ export default async function SubjectsPage() {
                 <h2 id={`semester-${semester}`} className="text-xl font-semibold">
                   {semester}-semestr
                 </h2>
-                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-3">
                   {items.map((subject) => (
                     <li key={subject.id}>
                       <Link
