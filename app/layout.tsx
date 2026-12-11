@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "HelperNote — Foundation talabalari uchun qoʻllanma",
+    default: "HelperNote — 1-kurs talabalari uchun qoʻllanma",
     template: "%s · HelperNote",
   },
   description: siteConfig.description,

@@ -131,7 +131,7 @@ export function TrackPage({ data }: { data: TrackData }) {
                   </span>
                   <span>
                     <span className="block font-medium">{child.title}</span>
-                    <span className="text-muted-foreground line-clamp-1 text-sm">
+                    <span className="text-muted-foreground line-clamp-2 text-sm">
                       {child.description}
                     </span>
                   </span>

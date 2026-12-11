@@ -65,11 +65,11 @@ export default function CalendarPage() {
           height={701}
           priority
           sizes="(min-width: 1024px) 1024px, 100vw"
-          className="mb-10 h-auto w-full max-w-5xl rounded-xl border bg-white"
+          className="mb-10 h-auto w-full rounded-xl border bg-white"
         />
       </a>
 
-      <div className="mb-12 grid max-w-5xl gap-6 sm:grid-cols-2">
+      <div className="mb-12 grid gap-6 sm:grid-cols-2">
         {PERIODS.map((group) => (
           <section key={group.title} className="bg-card rounded-xl border p-5">
             <h2 className="mb-3 text-lg font-semibold">{group.title}</h2>

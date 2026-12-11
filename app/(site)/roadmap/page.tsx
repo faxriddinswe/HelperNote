@@ -9,7 +9,7 @@ import { getTopTracks } from "@/lib/data/public"
 
 export const metadata: Metadata = {
   title: "Roadmap",
-  description: "Dasturlash va tahlil yoʻnalishlari uchun bosqichma-bosqich oʻquv yoʻl xaritalari.",
+  description: "2-kursdagi yoʻnalishingizni tanlang va bosqichma-bosqich oʻrganing.",
   alternates: { canonical: "/roadmap" },
 }
 
@@ -25,7 +25,7 @@ export default async function RoadmapIndexPage() {
       {tracks.length === 0 ? (
         <EmptyState icon={Map} title="Roadmaplar tez orada qoʻshiladi" />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {tracks.map((track) => (
             <li key={track.id}>
               <Link

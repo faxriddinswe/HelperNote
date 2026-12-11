@@ -28,6 +28,16 @@ export interface ResourceItem {
   note?: string
 }
 
+const FILE_SUFFIX = /\s*\((PPTX|PPT|DOCX|DOC|PDF|ZIP|XLSX|XLS)\)\s*$/i
+
+/** Splits a trailing "(PPTX)"-style file type off the title so it can be shown as a badge. */
+function splitFileType(title: string): { title: string; ext: string | null } {
+  const match = FILE_SUFFIX.exec(title)
+  return match
+    ? { title: title.replace(FILE_SUFFIX, ""), ext: match[1].toUpperCase() }
+    : { title, ext: null }
+}
+
 /** Resources grouped by type, each with an icon. */
 export function ResourceList({ resources }: { resources: ResourceItem[] }) {
   const groups = new Map<string, ResourceItem[]>()
@@ -46,28 +56,36 @@ export function ResourceList({ resources }: { resources: ResourceItem[] }) {
               {resourceTypeLabels[type as ResourceKind] ?? type}
             </h3>
             <ul className="space-y-2">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group bg-card hover:border-primary/40 focus-visible:ring-ring flex items-start justify-between gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  >
-                    <span className="min-w-0">
-                      <span className="block font-medium">{item.title}</span>
-                      {item.note && (
-                        <span className="text-muted-foreground block text-sm">{item.note}</span>
+              {items.map((raw) => {
+                const item = { ...raw, ...splitFileType(raw.title) }
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group bg-card hover:border-primary/40 focus-visible:ring-ring flex items-start justify-between gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-medium">{item.title}</span>
+                        {item.note && (
+                          <span className="text-muted-foreground block text-sm">{item.note}</span>
+                        )}
+                      </span>
+                      {item.ext && (
+                        <span className="bg-primary-soft text-primary-text mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold">
+                          {item.ext}
+                        </span>
                       )}
-                    </span>
-                    <ExternalLink
-                      className="text-muted-foreground group-hover:text-foreground mt-1 size-4 shrink-0"
-                      aria-hidden
-                    />
-                    <span className="sr-only">(yangi oynada ochiladi)</span>
-                  </a>
-                </li>
-              ))}
+                      <ExternalLink
+                        className="text-muted-foreground group-hover:text-foreground mt-1 size-4 shrink-0"
+                        aria-hidden
+                      />
+                      <span className="sr-only">(yangi oynada ochiladi)</span>
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         )

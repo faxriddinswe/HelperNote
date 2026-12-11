@@ -6,14 +6,15 @@ import { Reveal } from "@/components/content/reveal"
 import { SectionCard } from "@/components/content/section-card"
 import { TelegramCta } from "@/components/content/telegram-cta"
 import { Button } from "@/components/ui/button"
-import { getSections, getSettings, getTopTracks } from "@/lib/data/public"
+import { getSections, getSettings, getSubjects, getTopTracks } from "@/lib/data/public"
 import { NamedIcon } from "@/components/shared/named-icon"
 
 export default async function HomePage() {
-  const [sections, tracks, settings] = await Promise.all([
+  const [sections, tracks, settings, subjects] = await Promise.all([
     getSections(),
     getTopTracks(),
     getSettings(),
+    getSubjects(),
   ])
 
   return (
@@ -22,15 +23,14 @@ export default async function HomePage() {
         <div className="space-y-6">
           <p className="bg-card text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm">
             <span className="bg-success size-1.5 rounded-full" aria-hidden />
-            Foundation talabalari uchun
+            PDP University 1-kurs talabalari uchun
           </p>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             Universitetdagi birinchi yilingiz uchun{" "}
             <span className="text-primary-text">aniq yoʻl xaritasi</span>
           </h1>
           <p className="text-muted-foreground max-w-2xl text-lg">
-            Imtihonlar, topshiriqlar, grant va karyera yoʻnalishlari haqida kerakli hamma narsa bir
-            joyda.
+            Fanlar, assignment, grant va karyera yoʻnalishlari haqida kerakli hamma narsa bir joyda.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button size="lg" asChild>
@@ -53,7 +53,7 @@ export default async function HomePage() {
           width={640}
           height={640}
           priority
-          className="size-40 shrink-0 rounded-full shadow-lg sm:size-56 lg:size-72"
+          className="size-28 shrink-0 rounded-full shadow-lg sm:size-56 lg:size-72"
         />
       </section>
 
@@ -91,12 +91,26 @@ export default async function HomePage() {
             },
           ].map(({ href, section }, index) => (
             <Reveal key={href} delay={index * 0.05}>
-              <SectionCard section={section} href={href} footer={null} />
+              <SectionCard
+                section={section}
+                href={href}
+                footer={
+                  href === "/fanlar" ? `${subjects.length} ta fan` : `${tracks.length} ta yoʻnalish`
+                }
+              />
             </Reveal>
           ))}
           {sections.map(({ articleCount, ...section }, index) => (
             <Reveal key={section.id} delay={(index + 2) * 0.05}>
-              <SectionCard section={section} articleCount={articleCount} />
+              <SectionCard
+                section={section}
+                articleCount={articleCount}
+                footer={
+                  section.slug === "foydali-kanallar" || section.slug === "maslahatlar"
+                    ? null
+                    : undefined
+                }
+              />
             </Reveal>
           ))}
         </div>

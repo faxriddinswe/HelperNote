@@ -35,7 +35,7 @@ export default async function ArticleOpengraphImage({
         {title.slice(0, 110)}
       </div>
       <div style={{ fontSize: 30, opacity: 0.7, display: "flex" }}>
-        Foundation talabalari uchun qo‘llanma
+        1-kurs talabalari uchun qo‘llanma
       </div>
     </div>,
     size,

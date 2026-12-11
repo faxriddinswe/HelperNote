@@ -14,7 +14,7 @@ import {
 export const siteConfig = {
   name: "HelperNote",
   description:
-    "Foundation (1-kurs) talabalari uchun qoʻllanma: imtihonlar, topshiriqlar, grant, maslahatlar va karyera yoʻl xaritalari.",
+    "PDP University 1-kurs talabalari uchun qoʻllanma: fanlar, assignment, grant, maslahatlar va karyera yoʻl xaritalari.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://helpernote.vercel.app",
 } as const
 

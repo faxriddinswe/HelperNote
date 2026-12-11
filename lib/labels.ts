@@ -6,7 +6,7 @@ export const resourceTypeLabels = {
   course: "Kurs",
   website: "Veb-sayt",
   article: "Maqola",
-  other: "Boshqa",
+  other: "Materiallar",
 } as const
 export type ResourceKind = keyof typeof resourceTypeLabels
 

@@ -87,7 +87,7 @@ export function TelegramChannels() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-3 lg:gap-6">
       {GROUPS.map((group) => (
-        <section key={group.title} aria-label={group.title}>
+        <section key={group.title} aria-label={group.title} className="min-w-0">
           <h2 className="mb-4 text-xl font-semibold">{group.title}</h2>
           {group.channels.length === 0 ? (
             <p className="text-muted-foreground bg-card rounded-2xl border p-5 text-sm">
@@ -103,13 +103,13 @@ export function TelegramChannels() {
                       href={channel.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group hover:bg-accent/50 focus-visible:ring-ring flex items-center gap-4 p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+                      className="group hover:bg-accent/50 focus-visible:ring-ring flex items-center gap-3 p-3 transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset sm:gap-4 sm:p-4"
                     >
-                      <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums">
+                      <span className="bg-muted text-muted-foreground flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium tabular-nums sm:size-8 sm:text-sm">
                         {i + 1}
                       </span>
                       <span
-                        className={`flex size-9 shrink-0 items-center justify-center rounded-full text-white ${
+                        className={`flex size-8 shrink-0 items-center justify-center rounded-full text-white sm:size-9 ${
                           channel.kind === "youtube"
                             ? "bg-[#FF0000]"
                             : channel.kind === "web"
@@ -125,7 +125,9 @@ export function TelegramChannels() {
                           <TelegramIcon className="size-5" />
                         )}
                       </span>
-                      <span className="min-w-0 flex-1 font-medium break-words">{label}</span>
+                      <span className="min-w-0 flex-1 text-sm font-medium [overflow-wrap:anywhere] sm:text-base">
+                        {label}
+                      </span>
                       <ArrowUpRight
                         className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden
