@@ -91,7 +91,7 @@ export function TrackPage({ data }: { data: TrackData }) {
         </section>
       )}
 
-      {nodes.length > 0 ? (
+      {PDF_ROADMAPS[track.slug] ? null : nodes.length > 0 ? (
         <RoadmapView nodes={nodes} />
       ) : (
         children.length === 0 && (
