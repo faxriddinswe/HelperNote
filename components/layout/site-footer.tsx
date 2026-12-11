@@ -41,7 +41,11 @@ export async function SiteFooter() {
         </nav>
       </div>
       <div className="text-muted-foreground border-t py-4 text-center text-xs">
-        © 2026 HelperNote. Talabalar uchun, talabalar tomonidan.
+        <p>© 2026 HelperNote. Talabalar uchun, talabalar tomonidan.</p>
+        <p className="mt-1">
+          Loyiha asoschisi:{" "}
+          <span className="text-primary-text font-semibold">Faxriddin Baxtiyorov</span>
+        </p>
       </div>
     </footer>
   )
