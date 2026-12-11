@@ -15,7 +15,10 @@ type PdfRoadmap = {
   width: number
   height: number
   /** Original roadmap.sh page, linked so students can open the full version. */
-  url: string
+  url?: string
+  /** Multi-page PDFs are rendered as file-1.png, file-2.png, ... */
+  pages?: number
+  source?: string
 }
 
 /** roadmap.sh PDF exports, used with their permission. Files live in /public/roadmaps. */
@@ -77,6 +80,16 @@ const PDF_ROADMAPS: Record<string, PdfRoadmap[]> = {
       url: "https://roadmap.sh/javascript",
     },
   ],
+  csharp: [
+    {
+      title: "C# (90 kunlik reja)",
+      file: "csharp",
+      width: 909,
+      height: 1286,
+      pages: 4,
+      source: "HelperNote",
+    },
+  ],
   python: [
     {
       title: "Python",
@@ -132,14 +145,19 @@ export function TrackPage({ data }: { data: TrackData }) {
       {pdfs.map((pdf) => (
         <section key={pdf.file} aria-label={`${pdf.title} roadmap`} className="mb-16">
           {pdfs.length > 1 && <h2 className="mb-4 text-2xl font-semibold">{pdf.title}</h2>}
-          <Image
-            src={`/roadmaps/${pdf.file}.png`}
-            alt={`${pdf.title} roadmap diagrammasi`}
-            width={pdf.width}
-            height={pdf.height}
-            sizes="(min-width: 1024px) 900px, 100vw"
-            className="mx-auto h-auto w-full max-w-4xl rounded-xl border bg-white"
-          />
+          <div className="space-y-4">
+            {Array.from({ length: pdf.pages ?? 1 }, (_, i) => (
+              <Image
+                key={i}
+                src={`/roadmaps/${pdf.file}${pdf.pages ? `-${i + 1}` : ""}.png`}
+                alt={`${pdf.title} roadmap diagrammasi${pdf.pages ? `, ${i + 1}-sahifa` : ""}`}
+                width={pdf.width}
+                height={pdf.height}
+                sizes="(min-width: 1024px) 900px, 100vw"
+                className="mx-auto h-auto w-full max-w-4xl rounded-xl border bg-white"
+              />
+            ))}
+          </div>
           <p className="mt-3 text-center text-sm">
             <a
               href={`/roadmaps/${pdf.file}.pdf`}
@@ -149,19 +167,21 @@ export function TrackPage({ data }: { data: TrackData }) {
             >
               PDF yuklab olish
             </a>
-            <span className="text-muted-foreground"> · Manba: roadmap.sh</span>
+            <span className="text-muted-foreground"> · Manba: {pdf.source ?? "roadmap.sh"}</span>
           </p>
-          <div className="mt-4 flex justify-center">
-            <a
-              href={pdf.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-card hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            >
-              <ExternalLink className="size-4" aria-hidden />
-              Roadmapni koʻrish
-            </a>
-          </div>
+          {pdf.url && (
+            <div className="mt-4 flex justify-center">
+              <a
+                href={pdf.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-card hover:border-primary/40 focus-visible:ring-ring inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <ExternalLink className="size-4" aria-hidden />
+                Roadmapni koʻrish
+              </a>
+            </div>
+          )}
         </section>
       ))}
 
