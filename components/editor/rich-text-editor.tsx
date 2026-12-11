@@ -271,27 +271,28 @@ function Toolbar({
       </div>
 
       {linkOpen && (
-        <form
-          className="flex gap-2 border-t p-2"
-          onSubmit={(event) => {
-            event.preventDefault()
-            applyLink()
-          }}
-        >
+        // A <div>, not a <form>: the editor lives inside the article <form>, and nested forms are invalid.
+        <div className="flex gap-2 border-t p-2">
           <Input
             value={linkUrl}
             onChange={(event) => setLinkUrl(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault()
+                applyLink()
+              }
+            }}
             aria-label="Havola manzili"
             placeholder="https://..."
             autoFocus
           />
-          <Button type="submit" size="sm">
+          <Button type="button" size="sm" onClick={applyLink}>
             Qoʻllash
           </Button>
           <Button type="button" size="sm" variant="ghost" onClick={() => setLinkOpen(false)}>
             Bekor
           </Button>
-        </form>
+        </div>
       )}
     </div>
   )

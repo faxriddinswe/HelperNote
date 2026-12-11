@@ -7,7 +7,11 @@ import { siteConfig } from "@/lib/site"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] })
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "latin-ext"] })
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  preload: false,
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

@@ -10,7 +10,12 @@ import {
   type ReactNode,
 } from "react"
 
-import { CommandPalette } from "./command-palette"
+import dynamic from "next/dynamic"
+
+// Loaded on first open so cmdk + the Supabase client stay out of every page's initial bundle.
+const CommandPalette = dynamic(() => import("./command-palette").then((m) => m.CommandPalette), {
+  ssr: false,
+})
 
 interface SearchContextValue {
   openSearch: () => void
@@ -27,13 +32,18 @@ export function useSearchPalette(): SearchContextValue {
 /** Owns the Ctrl/Cmd+K palette state and the global shortcut. */
 export function SearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  const openSearch = useCallback(() => setOpen(true), [])
+  const [loaded, setLoaded] = useState(false)
+  const openSearch = useCallback(() => {
+    setLoaded(true)
+    setOpen(true)
+  }, [])
   const value = useMemo(() => ({ openSearch }), [openSearch])
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
+        setLoaded(true)
         setOpen((current) => !current)
       }
     }
@@ -44,7 +54,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   return (
     <SearchContext.Provider value={value}>
       {children}
-      <CommandPalette open={open} onOpenChange={setOpen} />
+      {loaded && <CommandPalette open={open} onOpenChange={setOpen} />}
     </SearchContext.Provider>
   )
 }
