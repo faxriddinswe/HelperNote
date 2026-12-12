@@ -48,7 +48,15 @@ export function SiteFooter() {
       <div className="text-muted-foreground mx-auto flex max-w-6xl flex-col gap-1 border-t px-4 py-5 text-sm sm:flex-row sm:justify-between sm:px-6">
         <p>© 2026 HelperNote. Barcha huquqlar himoyalangan.</p>
         <p>
-          Loyiha asoschisi: <span className="text-foreground">Faxriddin Baxtiyorov</span>
+          Loyiha asoschisi:{" "}
+          <a
+            href="https://t.me/Faxriddin_Baxtiyorov"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground hover:text-primary-text underline-offset-4 transition-colors hover:underline"
+          >
+            Faxriddin Baxtiyorov
+          </a>
         </p>
       </div>
       <div
