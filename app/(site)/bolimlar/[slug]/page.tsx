@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { ArticleList } from "@/components/content/article-list"
 import { TelegramChannels } from "@/components/content/telegram-channels"
+import { AssignmentBriefs } from "@/components/content/assignment-briefs"
 import { GrantContacts } from "@/components/content/grant-contacts"
 import { PageIntro } from "@/components/content/page-intro"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
@@ -49,6 +50,7 @@ export default async function SectionPage({ params }: PageProps<"/bolimlar/[slug
       />
       <PageIntro title={data.section.title} description={data.section.description} />
       {slug === "grant" && <GrantContacts />}
+      {slug === "assignment-yozish" && <AssignmentBriefs />}
       {inline.length > 0 ? (
         <div className="space-y-12">
           {inline.map((article) => (
