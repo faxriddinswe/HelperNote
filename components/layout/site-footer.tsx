@@ -53,7 +53,7 @@ export function SiteFooter() {
             href="https://t.me/Faxriddin_Baxtiyorov"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground hover:text-primary-text underline-offset-4 transition-colors hover:underline"
+            className="text-primary-text font-medium underline-offset-4 transition-colors hover:underline"
           >
             Faxriddin Baxtiyorov
           </a>
