@@ -32,7 +32,7 @@ export default async function HomePage() {
       <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-7">
           <p className="glass text-muted-foreground inline-flex max-w-full items-center gap-2 rounded-full border py-1 pr-4 pl-1 text-sm">
-            <span className="bg-brand rounded-full px-2.5 py-0.5 font-mono text-xs font-medium text-white">
+            <span className="bg-brand shrink-0 rounded-full px-2.5 py-0.5 font-mono text-xs font-medium whitespace-nowrap text-white">
               2026–2027
             </span>
             PDP University 1-kurs talabalari uchun
@@ -257,7 +257,7 @@ export default async function HomePage() {
           href={TENGDOSH_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-brand focus-visible:ring-ring relative inline-flex h-12 items-center gap-2 rounded-xl px-6 font-medium text-white shadow-md transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none"
+          className="bg-brand focus-visible:ring-ring relative inline-flex h-12 shrink-0 items-center gap-2 rounded-xl px-6 font-medium whitespace-nowrap text-white shadow-md transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none"
         >
           <Send className="size-4" aria-hidden />
           Guruhga qoʻshilish

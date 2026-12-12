@@ -50,7 +50,7 @@ export function CommandPalette({
               <Command.Input
                 value={query}
                 onValueChange={setQuery}
-                placeholder="Maqola, fan yoki mavzu qidiring..."
+                placeholder="Maqola, fan, mavzu…"
                 className="placeholder:text-muted-foreground h-12 w-full bg-transparent text-sm outline-none"
               />
               <kbd className="bg-muted text-muted-foreground rounded border px-1.5 py-0.5 font-mono text-[10px]">

@@ -223,7 +223,7 @@
     @apply h-auto max-w-full rounded-lg border;
   }
   .rich-content table {
-    @apply w-full border-collapse overflow-hidden rounded-lg text-sm;
+    @apply block w-full max-w-full border-collapse overflow-x-auto rounded-lg text-sm;
   }
   .rich-content th,
   .rich-content td {

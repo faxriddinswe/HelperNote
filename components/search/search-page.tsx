@@ -34,7 +34,7 @@ export function SearchPage() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Maqola, fan yoki mavzu qidiring..."
+          placeholder="Maqola, fan, mavzu…"
           aria-label="Qidiruv"
           autoFocus
           className="h-12 pl-10 text-base"

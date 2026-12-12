@@ -18,7 +18,7 @@ export function GrantContacts() {
       </p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-3">
         {LINKS.map((l) => (
-          <li key={l.handle}>
+          <li key={l.handle} className="min-w-0">
             <a
               href={`https://t.me/${l.handle}`}
               target="_blank"

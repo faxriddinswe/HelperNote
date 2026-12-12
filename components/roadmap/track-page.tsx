@@ -180,7 +180,7 @@ export function TrackPage({ data }: { data: TrackData }) {
               href={`/roadmaps/${pdf.file}.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary-text underline underline-offset-4"
+              className="text-primary-text inline-block py-2 underline underline-offset-4"
             >
               PDF yuklab olish
             </a>

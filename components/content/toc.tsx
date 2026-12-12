@@ -8,14 +8,14 @@ import { cn } from "@/lib/utils"
 
 function TocLinks({ items, activeId }: { items: TocItem[]; activeId: string | null }) {
   return (
-    <ul className="space-y-1 text-sm">
+    <ul className="space-y-0.5 text-sm">
       {items.map((item) => (
         <li key={item.id} className={item.level === 3 ? "pl-4" : undefined}>
           <a
             href={`#${item.id}`}
             aria-current={activeId === item.id ? "location" : undefined}
             className={cn(
-              "focus-visible:ring-ring block rounded py-1 transition-colors focus-visible:ring-2 focus-visible:outline-none",
+              "focus-visible:ring-ring block rounded py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none",
               activeId === item.id
                 ? "text-primary-text font-medium"
                 : "text-muted-foreground hover:text-foreground",
