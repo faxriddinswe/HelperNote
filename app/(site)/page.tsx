@@ -141,22 +141,28 @@ export default async function HomePage() {
                   1- va 2-semestr fanlari, darslar va materiallar.
                 </p>
               </div>
-              <div className="mt-auto space-y-4">
+              <div className="mt-2 flex-1 space-y-5">
                 {[1, 2].map((sem) => (
-                  <div key={sem} className="space-y-2">
-                    <p className="text-muted-foreground text-xs">{sem}-semestr</p>
-                    <ul className="flex flex-wrap gap-2">
+                  <div key={sem}>
+                    <p className="text-muted-foreground mb-1 font-mono text-xs tracking-[0.14em] uppercase">
+                      {sem}-semestr
+                    </p>
+                    <ol className="divide-y">
                       {subjects
                         .filter((s) => s.semester === sem)
-                        .map((s) => (
-                          <li key={s.id} className="bg-card rounded-lg border px-3 py-1.5 text-sm">
-                            {s.name}
+                        .map((s, i) => (
+                          <li key={s.id} className="flex items-center gap-3 py-2.5">
+                            <span className="text-muted-foreground w-5 font-mono text-xs tabular-nums">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="font-medium">{s.name}</span>
                           </li>
                         ))}
-                    </ul>
+                    </ol>
                   </div>
                 ))}
               </div>
+              <span className="text-primary-text text-sm">Barcha fanlar →</span>
             </Link>
           </Reveal>
 
@@ -193,7 +199,7 @@ export default async function HomePage() {
                     aria-hidden
                   />
                 </div>
-                <div className="mt-auto space-y-1.5">
+                <div className="space-y-1.5">
                   <h3 className="text-xl font-semibold tracking-tight">{section.title}</h3>
                   <p className="text-muted-foreground line-clamp-3 text-sm">
                     {section.description}
