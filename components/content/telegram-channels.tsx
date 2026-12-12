@@ -98,7 +98,18 @@ export function TelegramChannels() {
           ) : (
             <ol className="glass divide-y rounded-3xl border">
               {group.channels.map((channel, i) => {
-                const label = channel.title ?? `@${channel.url.replace("https://t.me/", "")}`
+                const handle = channel.url.replace("https://t.me/", "")
+                const label = channel.title ?? `@${handle}`
+                const kindLabel =
+                  channel.kind === "youtube"
+                    ? "YouTube"
+                    : channel.kind === "web"
+                      ? "Veb-sayt"
+                      : channel.title
+                        ? "Telegram guruh"
+                        : /bot$/i.test(handle)
+                          ? "Telegram bot"
+                          : "Telegram kanal"
                 return (
                   <li key={channel.url}>
                     <a
@@ -129,6 +140,9 @@ export function TelegramChannels() {
                       </span>
                       <span className="min-w-0 flex-1 text-sm font-medium [overflow-wrap:anywhere] sm:text-base">
                         {label}
+                        <span className="text-muted-foreground block text-xs font-normal">
+                          {kindLabel}
+                        </span>
                       </span>
                       <ArrowUpRight
                         className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

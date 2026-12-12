@@ -1,8 +1,16 @@
 "use client"
 
-import { ChevronDown } from "lucide-react"
+import { ArrowUp, ListTree } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import type { TocItem } from "@/lib/rich-text"
 import { cn } from "@/lib/utils"
 
@@ -26,6 +34,62 @@ function TocLinks({ items, activeId }: { items: TocItem[]; activeId: string | nu
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Floating "Mundarija" and back-to-top buttons for small screens. */
+function MobileToc({ items, activeId }: { items: TocItem[]; activeId: string | null }) {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 500)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const fab =
+    "glass shadow-soft focus-visible:ring-ring flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
+
+  return (
+    <div className="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 flex flex-col items-end gap-2 lg:hidden">
+      {scrolled && (
+        <button
+          type="button"
+          aria-label="Tepaga qaytish"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className={cn(fab, "w-11 px-0")}
+        >
+          <ArrowUp className="size-5" aria-hidden />
+        </button>
+      )}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <button type="button" className={fab}>
+            <ListTree className="size-4" aria-hidden />
+            Mundarija
+          </button>
+        </SheetTrigger>
+        <SheetContent
+          side="bottom"
+          className="max-h-[75dvh] rounded-t-3xl pb-[env(safe-area-inset-bottom)]"
+        >
+          <SheetHeader>
+            <SheetTitle>Mundarija</SheetTitle>
+            <SheetDescription className="sr-only">Maqola boʻlimlariga oʻtish</SheetDescription>
+          </SheetHeader>
+          <div
+            className="overflow-y-auto px-4 pb-4"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest("a")) setOpen(false)
+            }}
+          >
+            <TocLinks items={items} activeId={activeId} />
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
   )
 }
 
@@ -53,17 +117,7 @@ export function Toc({ items, variant }: { items: TocItem[]; variant: "mobile" | 
   if (items.length === 0) return null
 
   if (variant === "mobile") {
-    return (
-      <details className="group glass mb-8 rounded-xl border">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium">
-          Mundarija
-          <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-        </summary>
-        <div className="border-t px-4 py-3">
-          <TocLinks items={items} activeId={activeId} />
-        </div>
-      </details>
-    )
+    return <MobileToc items={items} activeId={activeId} />
   }
 
   return (

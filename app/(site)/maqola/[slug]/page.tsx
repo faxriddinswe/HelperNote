@@ -82,9 +82,7 @@ export default async function ArticlePage({ params }: PageProps<"/maqola/[slug]"
           />
         )}
 
-        <div className="lg:hidden">
-          <Toc items={toc} variant="mobile" />
-        </div>
+        <Toc items={toc} variant="mobile" />
         <RichContent html={html} />
 
         {(prev || next) && (
