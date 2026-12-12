@@ -27,7 +27,7 @@ export default async function HomePage() {
   ]
 
   return (
-    <div className="space-y-28">
+    <div className="space-y-20 sm:space-y-28">
       {/* Hero */}
       <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-7">

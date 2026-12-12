@@ -9,7 +9,7 @@ export function AssignmentBriefs() {
       href={BRIEFS_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group glass shadow-soft hover:border-primary/40 focus-visible:ring-ring relative mb-8 flex items-center gap-5 overflow-hidden rounded-3xl border p-6 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+      className="group glass shadow-soft hover:border-primary/40 focus-visible:ring-ring relative mb-8 flex flex-col items-start gap-4 overflow-hidden rounded-3xl border p-5 transition-colors focus-visible:ring-2 focus-visible:outline-none sm:flex-row sm:items-center sm:gap-5 sm:p-6"
     >
       <span className="bg-brand flex size-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-md">
         <FolderOpen className="size-7" aria-hidden />
@@ -25,7 +25,7 @@ export function AssignmentBriefs() {
         </span>
       </span>
       <ArrowUpRight
-        className="text-muted-foreground size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        className="text-muted-foreground absolute top-5 right-5 size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:static"
         aria-hidden
       />
       <span className="sr-only">(Google Drive, yangi oynada ochiladi)</span>

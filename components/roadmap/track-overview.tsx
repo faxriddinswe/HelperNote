@@ -54,7 +54,7 @@ export function TrackOverview({ slug }: { slug: string }) {
         </h2>
       </div>
       <Card icon={<Compass className="size-5" aria-hidden />} title="Bu nima?">
-        <p className="text-muted-foreground text-lg leading-relaxed">{o.what}</p>
+        <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">{o.what}</p>
       </Card>
       <div className="grid gap-4 md:grid-cols-2">
         <Card icon={<Layers className="size-5" aria-hidden />} title="Qayerda ishlatiladi?">

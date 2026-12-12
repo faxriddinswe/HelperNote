@@ -8,9 +8,9 @@ export interface Crumb {
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Joylashuv" className="text-muted-foreground mb-8 text-sm">
-      <ol className="flex flex-wrap items-center gap-1.5">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((item, index) => (
-          <li key={item.label} className="flex items-center gap-1.5">
+          <li key={item.label} className={`flex min-w-0 items-center gap-1.5`}>
             {index > 0 && <span aria-hidden>/</span>}
             {item.href ? (
               <Link
