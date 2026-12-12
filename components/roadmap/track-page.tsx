@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { EmptyState } from "@/components/shared/empty-state"
 import { NamedIcon } from "@/components/shared/named-icon"
 import type { TrackData } from "@/lib/data/public"
+import { TrackOverview } from "./track-overview"
+import { TRACK_OVERVIEWS } from "@/lib/track-overviews"
 import { RoadmapView } from "./roadmap-view"
 
 type PdfRoadmap = {
@@ -117,8 +119,16 @@ export function TrackPage({ data }: { data: TrackData }) {
       />
       <PageIntro title={track.title} description={track.description} />
 
+      <TrackOverview slug={track.slug} />
+
       {children.length > 0 && (
         <section aria-label="Yoʻnalishlar" className="mb-10">
+          <div className="mb-5 space-y-2">
+            <p className="eyebrow">Yoʻnalishlar</p>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Qaysi birini tanlaysiz?
+            </h2>
+          </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {children.map((child) => (
               <li key={child.id}>
@@ -140,6 +150,13 @@ export function TrackPage({ data }: { data: TrackData }) {
             ))}
           </ul>
         </section>
+      )}
+
+      {(pdfs.length > 0 || nodes.length > 0) && TRACK_OVERVIEWS[track.slug] && (
+        <div className="mb-6 space-y-2">
+          <p className="eyebrow">Roadmap</p>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Oʻrganish yoʻli</h2>
+        </div>
       )}
 
       {pdfs.map((pdf) => (
