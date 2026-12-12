@@ -159,7 +159,7 @@ export function TrackPage({ data }: { data: TrackData }) {
         </div>
       )}
 
-      {pdfs.map((pdf) => (
+      {pdfs.map((pdf, pdfIndex) => (
         <section key={pdf.file} aria-label={`${pdf.title} roadmap`} className="mb-16">
           {pdfs.length > 1 && <h2 className="mb-4 text-2xl font-semibold">{pdf.title}</h2>}
           <div className="space-y-4">
@@ -170,6 +170,8 @@ export function TrackPage({ data }: { data: TrackData }) {
                 alt={`${pdf.title} roadmap diagrammasi${pdf.pages ? `, ${i + 1}-sahifa` : ""}`}
                 width={pdf.width}
                 height={pdf.height}
+                priority={pdfIndex === 0 && i === 0}
+                loading={pdfIndex === 0 && i === 0 ? undefined : "lazy"}
                 sizes="(min-width: 1024px) 900px, 100vw"
                 className="mx-auto h-auto w-full max-w-4xl rounded-xl border bg-white"
               />

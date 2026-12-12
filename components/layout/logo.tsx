@@ -12,6 +12,7 @@ export function Logo() {
         alt=""
         width={64}
         height={64}
+        priority
         className="size-8 rounded-full shadow-sm"
       />
       <span>HelperNote</span>
